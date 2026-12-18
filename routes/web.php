@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AddressController;
 use App\Http\Controllers\CompanyController;
+use App\Http\Controllers\CompanyUserController;
 use App\Http\Controllers\CrmConnectionController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DataImportController;
@@ -25,6 +26,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('companies/{company}', [CompanyController::class, 'show'])->name('companies.show');
     Route::get('companies/{company}/edit', [CompanyController::class, 'edit'])->name('companies.edit');
     Route::patch('companies/{company}', [CompanyController::class, 'update'])->name('companies.update');
+    Route::post('companies/{company}/users', [CompanyUserController::class, 'store'])->name('companies.users.store');
+    Route::delete('companies/{company}/users/{user}', [CompanyUserController::class, 'destroy'])->name('companies.users.destroy');
     Route::post('companies/{company}/switch', [CompanyController::class, 'switch'])->name('companies.switch');
 
     // Everything below is scoped to the company the user is acting for.

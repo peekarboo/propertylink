@@ -22,6 +22,7 @@ return new class extends Migration
             $table->unsignedInteger('total_records')->default(0);
             $table->unsignedInteger('created_count')->default(0);
             $table->unsignedInteger('updated_count')->default(0);
+            $table->unsignedInteger('unchanged_count')->default(0);
             $table->unsignedInteger('rejected_count')->default(0);
             $table->json('summary')->nullable();
             $table->text('error_message')->nullable();

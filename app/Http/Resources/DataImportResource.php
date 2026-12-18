@@ -24,7 +24,7 @@ class DataImportResource extends JsonResource
             'created_count' => $this->created_count,
             'updated_count' => $this->updated_count,
             'rejected_count' => $this->rejected_count,
-            'unchanged_count' => (int) ($this->summary['unchanged'] ?? 0),
+            'unchanged_count' => $this->unchanged_count,
             'summary' => $this->summary ?? (object) [],
             'error_message' => $this->error_message,
             'user' => $this->whenLoaded('user', fn () => $this->user ? ['name' => $this->user->name] : null),

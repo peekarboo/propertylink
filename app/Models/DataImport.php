@@ -19,7 +19,7 @@ class DataImport extends Model
     protected $fillable = [
         'company_id', 'crm_connection_id', 'user_id', 'provider', 'source_type',
         'original_filename', 'stored_path', 'status', 'total_records', 'created_count',
-        'updated_count', 'rejected_count', 'summary', 'error_message', 'started_at', 'finished_at',
+        'updated_count', 'unchanged_count', 'rejected_count', 'summary', 'error_message', 'started_at', 'finished_at',
     ];
 
     protected $hidden = ['stored_path'];

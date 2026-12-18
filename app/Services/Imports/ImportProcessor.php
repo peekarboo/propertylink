@@ -188,8 +188,9 @@ class ImportProcessor
             'total_records' => $counts['total'],
             'created_count' => $counts['created'],
             'updated_count' => $counts['updated'],
+            'unchanged_count' => $counts['unchanged'],
             'rejected_count' => $counts['rejected'],
-            'summary' => ['unchanged' => $counts['unchanged']] + $stats,
+            'summary' => $stats,
         ])->save();
     }
 }

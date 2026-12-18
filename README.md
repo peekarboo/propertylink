@@ -357,3 +357,7 @@ These are intentionally out of scope for this version:
 
 The CRM providers, their formats and their APIs are fictional and are not modelled on any commercial
 CRM's code. The simulator's sandbox credential formats exist only to exercise authentication handling.
+
+## License
+
+Released under the [MIT License](LICENSE).

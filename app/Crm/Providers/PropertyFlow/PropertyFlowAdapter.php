@@ -125,7 +125,7 @@ class PropertyFlowAdapter extends BaseAdapter
         $listings = [];
         $firstLine = [];
 
-        foreach (CsvReader::rows($path) as $line => $row) {
+        foreach (CsvReader::rows($path, ['listing_id', 'transaction_type', 'status', 'addr_postcode']) as $line => $row) {
             $key = $row['listing_id'] ?? '__line_'.$line;
 
             if (! isset($listings[$key])) {

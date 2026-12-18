@@ -10,9 +10,10 @@ class CsvReader
      * Yield each data row as an associative array keyed by the header row.
      * Keys are the 1-based line numbers in the file (header is line 1).
      *
+     * @param  list<string>  $required  Columns that must be present in the header row.
      * @return \Generator<int, array<string, string|null>>
      */
-    public static function rows(string $path): \Generator
+    public static function rows(string $path, array $required = []): \Generator
     {
         $handle = @fopen($path, 'rb');
 
@@ -29,6 +30,15 @@ class CsvReader
 
             $headers[0] = preg_replace('/^\xEF\xBB\xBF/', '', (string) $headers[0]);
             $headers = array_map(fn ($h) => trim((string) $h), $headers);
+
+            if ($missing = array_values(array_diff($required, $headers))) {
+                throw new UnreadableFileException(sprintf(
+                    'The CSV file is missing the required column%s: %s. Check that the file is an export in the selected CRM\'s format.',
+                    count($missing) === 1 ? '' : 's',
+                    implode(', ', $missing),
+                ));
+            }
+
             $line = 1;
 
             while (($values = fgetcsv($handle, escape: '')) !== false) {

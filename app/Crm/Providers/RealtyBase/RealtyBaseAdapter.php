@@ -114,7 +114,7 @@ class RealtyBaseAdapter extends BaseAdapter
      */
     protected function readCsv(string $path): iterable
     {
-        foreach (CsvReader::rows($path) as $line => $row) {
+        foreach (CsvReader::rows($path, ['PropertyGuid', 'Department', 'StatusCode', 'Postcode']) as $line => $row) {
             $split = fn (string $column) => ($row[$column] ?? null) === null ? [] : explode(self::CSV_SEPARATOR, $row[$column]);
             $guids = $split('ClientGuids');
             $clients = [];

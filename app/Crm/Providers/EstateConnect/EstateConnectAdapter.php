@@ -111,7 +111,7 @@ class EstateConnectAdapter extends BaseAdapter
      */
     protected function readCsv(string $path): iterable
     {
-        foreach (CsvReader::rows($path) as $line => $row) {
+        foreach (CsvReader::rows($path, ['property_id', 'status', 'postcode']) as $line => $row) {
             $owners = [];
 
             for ($i = 1; $i <= self::MAX_CSV_OWNERS; $i++) {

@@ -15,6 +15,10 @@ const sidebarNavItems: NavItem[] = [
         href: '/settings/password',
     },
     {
+        title: 'API tokens',
+        href: '/settings/api-tokens',
+    },
+    {
         title: 'Appearance',
         href: '/settings/appearance',
     },
@@ -24,8 +28,8 @@ const currentPath = window.location.pathname;
 </script>
 
 <template>
-    <div class="px-4 py-6">
-        <Heading title="Settings" description="Manage your profile and account settings" />
+    <div>
+        <Heading title="Settings" description="Manage your profile, password, API access and appearance" />
 
         <div class="flex flex-col space-y-8 md:space-y-0 lg:flex-row lg:space-x-12 lg:space-y-0">
             <aside class="w-full max-w-xl lg:w-48">

@@ -3,6 +3,7 @@
 use App\Models\Company;
 use App\Models\CrmConnection;
 use Illuminate\Database\QueryException;
+use Illuminate\Support\Str;
 use Laravel\Sanctum\Sanctum;
 
 beforeEach(function () {
@@ -12,18 +13,19 @@ beforeEach(function () {
 
 test('a connection is created with provider-specific credentials', function () {
     $this->actingAs($this->admin);
+    $key = 'pf_test_'.Str::random(16);
 
-    $this->post(route('crm-connections.store'), ['provider' => 'propertyflow', 'name' => 'PF', 'credentials' => ['api_key' => '***REMOVED***']])
+    $this->post(route('crm-connections.store'), ['provider' => 'propertyflow', 'name' => 'PF', 'credentials' => ['api_key' => $key]])
         ->assertSessionHasErrors('credentials.agency_id');
 
     $this->post(route('crm-connections.store'), [
-        'provider' => 'propertyflow', 'name' => 'PF', 'credentials' => ['api_key' => '***REMOVED***', 'agency_id' => '4417'], 'activate' => true,
+        'provider' => 'propertyflow', 'name' => 'PF', 'credentials' => ['api_key' => $key, 'agency_id' => '4417'], 'activate' => true,
     ])->assertRedirect()->assertSessionHasNoErrors();
 
     $connection = CrmConnection::sole();
     expect($connection->is_active)->toBeTrue()
-        ->and($connection->credentials)->toBe(['api_key' => '***REMOVED***', 'agency_id' => '4417'])
-        ->and($connection->getRawOriginal('credentials'))->not->toContain('***REMOVED***');
+        ->and($connection->credentials)->toBe(['api_key' => $key, 'agency_id' => '4417'])
+        ->and($connection->getRawOriginal('credentials'))->not->toContain($key);
 });
 
 test('only one connection per company is active', function () {
@@ -45,25 +47,27 @@ test('the database refuses a second active connection', function () {
 })->throws(QueryException::class);
 
 test('blank credentials on update keep the stored values', function () {
-    $connection = CrmConnection::factory()->realtyBase()->create(['company_id' => $this->company->id, 'credentials' => ['username' => 'u1', 'password' => '***REMOVED***']]);
+    $password = 'rb-sandbox-'.Str::random(16);
+    $connection = CrmConnection::factory()->realtyBase()->create(['company_id' => $this->company->id, 'credentials' => ['username' => 'u1', 'password' => $password]]);
 
     $this->actingAs($this->admin)->patch(route('crm-connections.update', $connection->public_id), [
         'name' => 'Renamed', 'credentials' => ['username' => 'u2', 'password' => ''],
     ])->assertSessionHasNoErrors();
 
-    expect($connection->fresh()->credentials)->toBe(['username' => 'u2', 'password' => '***REMOVED***']);
+    expect($connection->fresh()->credentials)->toBe(['username' => 'u2', 'password' => $password]);
 });
 
 test('credentials are never returned by the API or the UI', function () {
-    $connection = CrmConnection::factory()->create(['company_id' => $this->company->id, 'credentials' => ['api_key' => '***REMOVED***']]);
+    $key = 'ec_sandbox_'.Str::random(20);
+    $connection = CrmConnection::factory()->create(['company_id' => $this->company->id, 'credentials' => ['api_key' => $key]]);
     Sanctum::actingAs($this->admin);
 
     $json = $this->getJson('/api/v1/crm-connections/'.$connection->public_id)->assertOk()->json('data');
-    expect(json_encode($json))->not->toContain('topsecret')
-        ->and($json['credentials']['api_key'])->toEndWith('alue');
+    expect(json_encode($json))->not->toContain(substr($key, 0, -4))
+        ->and($json['credentials']['api_key'])->toEndWith(substr($key, -4));
 
     $this->actingAs($this->admin)->get(route('crm-connections.index'))
-        ->assertOk()->assertDontSee('***REMOVED***');
+        ->assertOk()->assertDontSee($key);
 });
 
 test('testing a connection calls the provider API', function (string $state, bool $valid) {

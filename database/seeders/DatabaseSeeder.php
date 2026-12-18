@@ -18,10 +18,15 @@ use Database\Seeders\Support\PortfolioWriter;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 /**
- * Seeds an entirely synthetic demo environment. The password for every demo
- * account is "password"; these accounts are for local development only.
+ * Seeds an entirely synthetic demo environment for local development.
+ *
+ * No credentials are stored in the repository: the demo account password comes
+ * from SEED_DEMO_PASSWORD or is generated, and the sandbox CRM credentials are
+ * generated on every run. Both are printed and written to
+ * storage/app/private/demo-credentials.txt.
  */
 class DatabaseSeeder extends Seeder
 {
@@ -35,7 +40,6 @@ class DatabaseSeeder extends Seeder
             'town' => 'Leeds',
             'postcode' => 'LS1 4AB',
             'provider' => CrmProvider::EstateConnect,
-            'credentials' => ['api_key' => '***REMOVED***'],
             'users' => [
                 ['name' => 'Nadia Manager', 'email' => 'manager@northfield.test', 'role' => UserRole::Admin],
                 ['name' => 'Noah Negotiator', 'email' => 'agent@northfield.test', 'role' => UserRole::Member],
@@ -51,7 +55,6 @@ class DatabaseSeeder extends Seeder
             'town' => 'Bristol',
             'postcode' => 'BS1 5TR',
             'provider' => CrmProvider::PropertyFlow,
-            'credentials' => ['agency_id' => '4417', 'api_key' => '***REMOVED***'],
             'users' => [
                 ['name' => 'Hannah Manager', 'email' => 'manager@harbourvale.test', 'role' => UserRole::Admin],
             ],
@@ -66,7 +69,6 @@ class DatabaseSeeder extends Seeder
             'town' => 'York',
             'postcode' => 'YO1 7HH',
             'provider' => CrmProvider::RealtyBase,
-            'credentials' => ['username' => 'kingsgate.integration', 'password' => '***REMOVED***'],
             'users' => [
                 ['name' => 'Kai Manager', 'email' => 'manager@kingsgate.test', 'role' => UserRole::Admin],
             ],
@@ -74,15 +76,23 @@ class DatabaseSeeder extends Seeder
         ],
     ];
 
+    public const CREDENTIALS_FILE = 'demo-credentials.txt';
+
+    private string $password;
+
+    /** @var list<string> */
+    private array $summary = [];
+
     public function run(): void
     {
         $perCompany = max(10, (int) env('SEED_PROPERTIES_PER_COMPANY', 1500));
         $registry = app(CrmRegistry::class);
+        $this->password = (string) env('SEED_DEMO_PASSWORD') ?: Str::password(16, symbols: false);
 
         $admin = User::create([
             'name' => 'Platform Admin',
             'email' => 'admin@propertylink.test',
-            'password' => Hash::make('password'),
+            'password' => Hash::make($this->password),
             'role' => UserRole::Admin,
         ]);
         $admin->forceFill(['is_platform_admin' => true, 'email_verified_at' => now()])->save();
@@ -91,7 +101,7 @@ class DatabaseSeeder extends Seeder
             $company = Company::create(collect($definition)->only(['name', 'slug', 'contact_name', 'email', 'phone', 'town', 'postcode'])->all());
 
             foreach ($definition['users'] as $user) {
-                User::create([...$user, 'company_id' => $company->id, 'password' => Hash::make('password')])
+                User::create([...$user, 'company_id' => $company->id, 'password' => Hash::make($this->password)])
                     ->forceFill(['email_verified_at' => now()])->save();
             }
 
@@ -99,7 +109,7 @@ class DatabaseSeeder extends Seeder
                 'company_id' => $company->id,
                 'provider' => $definition['provider'],
                 'name' => $definition['provider']->label().' (sandbox)',
-                'credentials' => $definition['credentials'],
+                'credentials' => $this->sandboxCredentials($definition['provider'], $definition['slug']),
             ]);
             $connection->activate();
 
@@ -120,13 +130,52 @@ class DatabaseSeeder extends Seeder
             'company_id' => Company::query()->where('slug', 'northfield-estates')->value('id'),
             'provider' => CrmProvider::RealtyBase,
             'name' => 'RealtyBase (previous CRM)',
-            'credentials' => ['username' => 'northfield.legacy', 'password' => '***REMOVED***'],
+            'credentials' => $this->sandboxCredentials(CrmProvider::RealtyBase, 'northfield-legacy'),
         ]);
 
         // A company with no data or connection yet, to show empty states.
         $empty = Company::create(['name' => 'Ashdown Homes', 'slug' => 'ashdown-homes', 'town' => 'Canterbury', 'email' => 'hello@ashdown.example.com']);
-        User::create(['name' => 'Ash Manager', 'email' => 'manager@ashdown.test', 'company_id' => $empty->id, 'role' => UserRole::Admin, 'password' => Hash::make('password')])
+        User::create(['name' => 'Ash Manager', 'email' => 'manager@ashdown.test', 'company_id' => $empty->id, 'role' => UserRole::Admin, 'password' => Hash::make($this->password)])
             ->forceFill(['email_verified_at' => now()])->save();
+
+        $this->writeCredentials();
+    }
+
+    /**
+     * Fresh credentials in the format each simulated CRM accepts. They only
+     * work against the built-in simulators.
+     *
+     * @return array<string, string>
+     */
+    private function sandboxCredentials(CrmProvider $provider, string $account): array
+    {
+        $credentials = match ($provider) {
+            CrmProvider::EstateConnect => ['api_key' => 'ec_sandbox_'.Str::random(24)],
+            CrmProvider::PropertyFlow => ['agency_id' => (string) random_int(1000, 9999), 'api_key' => 'pf_test_'.Str::random(24)],
+            CrmProvider::RealtyBase => ['username' => str_replace('-', '.', $account).'.integration', 'password' => 'rb-sandbox-'.Str::random(24)],
+        };
+
+        $this->summary[] = sprintf('%s (%s): %s', $account, $provider->label(), collect($credentials)->map(fn ($value, $key) => "{$key}={$value}")->implode(', '));
+
+        return $credentials;
+    }
+
+    private function writeCredentials(): void
+    {
+        $lines = [
+            'PropertyLink demo credentials (generated by the seeder; local use only)',
+            '',
+            'Password for every demo account: '.$this->password,
+            '',
+            'Sandbox CRM credentials:',
+            ...array_map(fn ($line) => '  '.$line, $this->summary),
+        ];
+
+        Storage::disk('local')->put(self::CREDENTIALS_FILE, implode(PHP_EOL, $lines).PHP_EOL);
+
+        $this->command?->newLine();
+        $this->command?->info('Demo account password: '.$this->password);
+        $this->command?->info('Demo credentials saved to storage/app/private/'.self::CREDENTIALS_FILE);
     }
 
     /** Import the provider's sample CSV so the imports screens have real results to show. */

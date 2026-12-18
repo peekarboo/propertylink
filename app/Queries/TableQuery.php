@@ -36,9 +36,10 @@ class TableQuery
 
     public static function perPage(Request $request, int $default = 25): int
     {
+        // The UI offers PER_PAGE_OPTIONS; API clients may ask for any size up to the largest.
         $perPage = (int) $request->query('per_page', $default);
 
-        return in_array($perPage, self::PER_PAGE_OPTIONS, true) ? $perPage : $default;
+        return $perPage >= 1 && $perPage <= max(self::PER_PAGE_OPTIONS) ? $perPage : $default;
     }
 
     /** The current sort state, echoed back to the UI. */

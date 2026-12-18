@@ -39,8 +39,13 @@ class Values
         return static::int($value);
     }
 
+    /** Booleans as CRMs write them: true/false, 1/0, yes/no and Y/N. */
     public static function bool(mixed $value): bool
     {
+        if (is_string($value) && in_array(strtoupper(trim($value)), ['Y', 'N'], true)) {
+            return strtoupper(trim($value)) === 'Y';
+        }
+
         return filter_var($value, FILTER_VALIDATE_BOOLEAN);
     }
 

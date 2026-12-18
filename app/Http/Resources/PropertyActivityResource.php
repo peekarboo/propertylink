@@ -3,10 +3,11 @@
 namespace App\Http\Resources;
 
 use App\Enums\CrmProvider;
+use App\Models\PropertyActivity;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
-/** @mixin \App\Models\PropertyActivity */
+/** @mixin PropertyActivity */
 class PropertyActivityResource extends JsonResource
 {
     public function toArray(Request $request): array

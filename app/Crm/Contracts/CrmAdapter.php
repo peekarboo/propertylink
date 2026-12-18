@@ -5,6 +5,8 @@ namespace App\Crm\Contracts;
 use App\Crm\Data\ApiPage;
 use App\Crm\Data\ConnectionTestResult;
 use App\Crm\Data\PropertyRecord;
+use App\Crm\Exceptions\CrmApiException;
+use App\Crm\Exceptions\MappingException;
 use App\Enums\CrmProvider;
 use App\Enums\ImportSourceType;
 use App\Enums\PropertyStatus;
@@ -53,14 +55,14 @@ interface CrmAdapter
     /**
      * Convert one raw provider record into the platform's internal structure.
      *
-     * @throws \App\Crm\Exceptions\MappingException
+     * @throws MappingException
      */
     public function toPropertyRecord(array $raw): PropertyRecord;
 
     /** Best-effort external reference for a raw record, used when reporting rejected rows. */
     public function referenceOf(array $raw): ?string;
 
-    /** @throws \App\Crm\Exceptions\CrmApiException */
+    /** @throws CrmApiException */
     public function fetchPage(CrmConnection $connection, ?string $cursor = null): ApiPage;
 
     public function testConnection(CrmConnection $connection): ConnectionTestResult;

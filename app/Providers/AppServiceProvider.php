@@ -32,7 +32,6 @@ class AppServiceProvider extends ServiceProvider
         Property::observe(PropertyObserver::class);
         Ownership::observe(OwnershipObserver::class);
 
-
         Gate::define('manage-companies', fn (User $user) => $user->isPlatformAdmin());
         Gate::define('view-company', fn (User $user, Company $company) => $user->isPlatformAdmin() || $user->company_id === $company->id);
         Gate::define('update-company', fn (User $user, Company $company) => $user->isPlatformAdmin()

@@ -4,9 +4,10 @@ namespace Database\Factories;
 
 use App\Enums\CrmProvider;
 use App\Models\Company;
+use App\Models\CrmConnection;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
-/** @extends Factory<\App\Models\CrmConnection> */
+/** @extends Factory<CrmConnection> */
 class CrmConnectionFactory extends Factory
 {
     public function definition(): array

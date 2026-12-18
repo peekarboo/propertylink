@@ -2,10 +2,11 @@
 
 namespace Database\Factories;
 
+use App\Models\Address;
 use App\Models\Company;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
-/** @extends Factory<\App\Models\Address> */
+/** @extends Factory<Address> */
 class AddressFactory extends Factory
 {
     public function definition(): array

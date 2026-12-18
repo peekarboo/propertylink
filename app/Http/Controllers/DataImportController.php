@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Crm\CrmRegistry;
+use App\Enums\CrmProvider;
 use App\Http\Requests\ImportRequest;
 use App\Http\Resources\DataImportResource;
 use App\Http\Resources\DataImportRowResource;
@@ -49,7 +50,7 @@ class DataImportController extends Controller
         $import = $this->starter->fromFile(
             $this->tenant->company(),
             $request->user(),
-            \App\Enums\CrmProvider::from($request->input('provider')),
+            CrmProvider::from($request->input('provider')),
             $request->file('file'),
             $request->sourceType(),
         );

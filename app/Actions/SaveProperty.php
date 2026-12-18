@@ -2,6 +2,7 @@
 
 namespace App\Actions;
 
+use App\Http\Requests\AddressRequest;
 use App\Models\Address;
 use App\Models\Property;
 use Illuminate\Support\Arr;
@@ -41,7 +42,7 @@ class SaveProperty
             return null;
         }
 
-        $attributes = Arr::only($data['address'], array_keys(\App\Http\Requests\AddressRequest::fieldRules()));
+        $attributes = Arr::only($data['address'], array_keys(AddressRequest::fieldRules()));
 
         // Editing a listing's address edits that physical address record.
         if ($property->exists && $property->address) {

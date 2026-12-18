@@ -3,10 +3,11 @@
 namespace Database\Factories;
 
 use App\Models\Owner;
+use App\Models\Ownership;
 use App\Models\Property;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
-/** @extends Factory<\App\Models\Ownership> */
+/** @extends Factory<Ownership> */
 class OwnershipFactory extends Factory
 {
     public function definition(): array

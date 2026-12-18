@@ -7,6 +7,7 @@ use App\Models\DataImport;
 use App\Models\Owner;
 use App\Models\Ownership;
 use App\Models\Property;
+use App\Support\Tenancy\TenantContext;
 use Laravel\Sanctum\Sanctum;
 
 beforeEach(function () {
@@ -125,9 +126,9 @@ test('imports are scoped to the company', function () {
 });
 
 test('scoped queries return nothing when no company is selected', function () {
-    app(\App\Support\Tenancy\TenantContext::class)->enforce();
+    app(TenantContext::class)->enforce();
 
     expect(Property::count())->toBe(0);
-    app(\App\Support\Tenancy\TenantContext::class)->clear();
+    app(TenantContext::class)->clear();
     expect(Property::count())->toBe(2);
 });

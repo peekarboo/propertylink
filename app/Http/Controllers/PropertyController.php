@@ -8,11 +8,13 @@ use App\Http\Resources\AddressResource;
 use App\Http\Resources\OwnerResource;
 use App\Http\Resources\PropertyActivityResource;
 use App\Http\Resources\PropertyResource;
+use App\Models\Address;
 use App\Models\Owner;
 use App\Models\Property;
 use App\Queries\PropertyIndexQuery;
 use App\Queries\TableQuery;
 use App\Support\Options;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -38,7 +40,7 @@ class PropertyController extends Controller
     public function create(Request $request): Response
     {
         $address = $request->query('address')
-            ? \App\Models\Address::query()->where('public_id', $request->query('address'))->first()
+            ? Address::query()->where('public_id', $request->query('address'))->first()
             : null;
 
         return Inertia::render('properties/Form', [
@@ -97,7 +99,7 @@ class PropertyController extends Controller
     }
 
     /** Owner search used by the "associate owner" dialog. */
-    public function ownerOptions(Request $request): \Illuminate\Http\JsonResponse
+    public function ownerOptions(Request $request): JsonResponse
     {
         $owners = Owner::query()
             ->search($request->query('search'))

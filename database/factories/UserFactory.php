@@ -2,12 +2,15 @@
 
 namespace Database\Factories;
 
+use App\Enums\UserRole;
+use App\Models\Company;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\User>
+ * @extends Factory<User>
  */
 class UserFactory extends Factory
 {
@@ -29,19 +32,19 @@ class UserFactory extends Factory
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
             'remember_token' => Str::random(10),
-            'company_id' => \App\Models\Company::factory(),
-            'role' => \App\Enums\UserRole::Member,
+            'company_id' => Company::factory(),
+            'role' => UserRole::Member,
         ];
     }
 
     public function companyAdmin(): static
     {
-        return $this->state(fn () => ['role' => \App\Enums\UserRole::Admin]);
+        return $this->state(fn () => ['role' => UserRole::Admin]);
     }
 
     public function platformAdmin(): static
     {
-        return $this->state(fn () => ['company_id' => null, 'role' => \App\Enums\UserRole::Admin])
+        return $this->state(fn () => ['company_id' => null, 'role' => UserRole::Admin])
             ->afterCreating(fn ($user) => $user->forceFill(['is_platform_admin' => true])->save());
     }
 

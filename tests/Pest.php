@@ -1,5 +1,15 @@
 <?php
 
+use App\Enums\UserRole;
+use App\Models\Company;
+use App\Models\User;
+use Illuminate\Contracts\Http\Kernel as HttpKernel;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\Client\Request as ClientRequest;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Http;
+use Tests\TestCase;
+
 /*
 |--------------------------------------------------------------------------
 | Test Case
@@ -11,8 +21,8 @@
 |
 */
 
-pest()->extend(Tests\TestCase::class)
-    ->use(Illuminate\Foundation\Testing\RefreshDatabase::class)
+pest()->extend(TestCase::class)
+    ->use(RefreshDatabase::class)
     ->in('Feature');
 
 /*
@@ -31,14 +41,6 @@ pest()->extend(Tests\TestCase::class)
 | Helpers
 |--------------------------------------------------------------------------
 */
-
-use App\Enums\UserRole;
-use App\Models\Company;
-use App\Models\User;
-use Illuminate\Contracts\Http\Kernel as HttpKernel;
-use Illuminate\Http\Client\Request as ClientRequest;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Http;
 
 /** A member (or admin) of the given company, or of a new one. */
 function companyUser(?Company $company = null, UserRole $role = UserRole::Member): User

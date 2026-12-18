@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Support\Tenancy\TenantContext;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -43,7 +44,7 @@ class AuthTokenController extends Controller
     public function me(Request $request): JsonResponse
     {
         $user = $request->user();
-        $company = app(\App\Support\Tenancy\TenantContext::class)->company();
+        $company = app(TenantContext::class)->company();
 
         return response()->json(['data' => [
             'name' => $user->name,

@@ -2,10 +2,11 @@
 
 namespace App\Http\Resources;
 
+use App\Models\CrmConnection;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
-/** @mixin \App\Models\CrmConnection */
+/** @mixin CrmConnection */
 class CrmConnectionResource extends JsonResource
 {
     public function toArray(Request $request): array

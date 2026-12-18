@@ -7,9 +7,10 @@ use App\Enums\PropertyType;
 use App\Enums\Tenure;
 use App\Models\Address;
 use App\Models\Company;
+use App\Models\Property;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
-/** @extends Factory<\App\Models\Property> */
+/** @extends Factory<Property> */
 class PropertyFactory extends Factory
 {
     public function definition(): array

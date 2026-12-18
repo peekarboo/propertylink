@@ -4,6 +4,7 @@ use App\Models\Company;
 use App\Models\Owner;
 use App\Models\Ownership;
 use App\Models\Property;
+use Illuminate\Database\QueryException;
 use Laravel\Sanctum\Sanctum;
 
 beforeEach(function () {
@@ -84,7 +85,7 @@ test('external references are unique per company and provider', function () {
 test('the database enforces external reference uniqueness', function () {
     Property::factory()->forCompany($this->company)->create(['source_provider' => 'estateconnect', 'external_reference' => 'EC-PRP-000001']);
     Property::factory()->forCompany($this->company)->create(['source_provider' => 'estateconnect', 'external_reference' => 'EC-PRP-000001']);
-})->throws(\Illuminate\Database\QueryException::class);
+})->throws(QueryException::class);
 
 test('owners, vendors and landlords are listed with their properties', function () {
     $property = Property::factory()->forCompany($this->company)->create();

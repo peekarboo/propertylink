@@ -4,9 +4,10 @@ namespace Database\Factories;
 
 use App\Enums\OwnerType;
 use App\Models\Company;
+use App\Models\Owner;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
-/** @extends Factory<\App\Models\Owner> */
+/** @extends Factory<Owner> */
 class OwnerFactory extends Factory
 {
     public function definition(): array

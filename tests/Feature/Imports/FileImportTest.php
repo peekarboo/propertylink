@@ -2,6 +2,7 @@
 
 use App\Enums\ActivityType;
 use App\Enums\ImportStatus;
+use App\Models\Address;
 use App\Models\Company;
 use App\Models\DataImport;
 use App\Models\Owner;
@@ -136,7 +137,7 @@ test('overlap datasets describe the same addresses in each provider\'s format', 
     }
 
     $properties = Property::count();
-    $addresses = \App\Models\Address::count();
+    $addresses = Address::count();
 
     expect($properties)->toBeGreaterThan(0)
         ->and($addresses)->toBe(intdiv($properties, 3));

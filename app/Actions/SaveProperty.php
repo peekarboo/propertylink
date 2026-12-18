@@ -50,10 +50,7 @@ class SaveProperty
             return $property->address;
         }
 
-        if (! empty($attributes['uprn']) && $existing = Address::query()->where('uprn', $attributes['uprn'])->first()) {
-            return $existing;
-        }
-
-        return Address::create($attributes);
+        // A new listing at a known address joins that address's listing history.
+        return Address::findMatching($attributes) ?? Address::create($attributes);
     }
 }

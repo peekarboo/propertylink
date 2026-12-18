@@ -82,17 +82,7 @@ class RecordWriter
     private function resolveAddress(AddressRecord $record): Address
     {
         $attributes = $record->toAttributes();
-        $address = null;
-
-        if ($record->uprn) {
-            $address = Address::query()->where('uprn', $record->uprn)->first();
-        }
-
-        if (! $address && ($key = Address::matchKeyFor($attributes))) {
-            $address = Address::query()->where('match_key', $key)
-                ->where(fn ($q) => $record->uprn ? $q->whereNull('uprn')->orWhere('uprn', $record->uprn) : $q)
-                ->first();
-        }
+        $address = Address::findMatching($attributes);
 
         if (! $address) {
             $this->bump('addresses_created');

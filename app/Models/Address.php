@@ -63,6 +63,28 @@ class Address extends Model
         return implode('|', $normalised);
     }
 
+    /**
+     * The company's existing record for the same physical address: by UPRN, or
+     * failing that by exact match key (only against addresses without a conflicting UPRN).
+     */
+    public static function findMatching(array $attributes): ?self
+    {
+        $uprn = $attributes['uprn'] ?? null;
+
+        if ($uprn && $address = static::query()->where('uprn', $uprn)->first()) {
+            return $address;
+        }
+
+        if (! $key = static::matchKeyFor($attributes)) {
+            return null;
+        }
+
+        return static::query()
+            ->where('match_key', $key)
+            ->where(fn ($q) => $uprn ? $q->whereNull('uprn')->orWhere('uprn', $uprn) : $q)
+            ->first();
+    }
+
     public function properties(): HasMany
     {
         return $this->hasMany(Property::class);

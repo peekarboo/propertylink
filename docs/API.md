@@ -24,12 +24,13 @@ vendor and landlord roles), ownerships, property activity, CRM connections and d
 
 ## Authentication
 
-The API uses bearer tokens. Get one with an email address and password:
+The API uses bearer tokens. Get one with an email address and password. With the seeded demo data,
+`DEMO_PASSWORD` is the password the seeder printed (also in `storage/app/private/demo-credentials.txt`):
 
 ```bash
 curl -X POST http://localhost:8080/api/v1/auth/token \
   -H 'Accept: application/json' \
-  -d email=manager@northfield.test -d password=***REMOVED*** -d device_name=my-script
+  -d email=manager@northfield.test --data-urlencode "password=$DEMO_PASSWORD" -d device_name=my-script
 ```
 
 ```json

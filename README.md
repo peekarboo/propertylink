@@ -57,7 +57,8 @@ cp .env.example .env
 docker compose run --rm --no-deps --entrypoint php app artisan key:generate --show
 ```
 
-Copy the printed key into `APP_KEY=` in `.env`, then start the stack:
+Copy the printed key into `APP_KEY=` in `.env`. Also set `DB_PASSWORD` to a password of your choice for
+the local MySQL container (Compose refuses to start without one). Then start the stack:
 
 ```bash
 docker compose up -d --build
@@ -65,7 +66,8 @@ docker compose up -d --build
 
 The first start builds the images, migrates the MySQL database and loads the demo data, which takes
 a minute or two. Follow it with `docker compose logs -f app`. When `ready to handle connections`
-appears, open **http://localhost:8080** and sign in with one of the [demo accounts](#demo-accounts).
+appears, open **http://localhost:8080** and sign in with one of the [demo accounts](#demo-accounts). The
+seeder prints the demo password in that log.
 
 | Service | Purpose |
 | --- | --- |
@@ -120,8 +122,18 @@ http://127.0.0.1:8000. To build the front end once instead, run `npm run build`.
 
 ## Demo accounts
 
-The seeder creates these accounts. **All passwords are `password`.** They exist only in your local demo
-database.
+The seeder creates these accounts, all with the same password. No credentials are stored in the
+repository: the password is the value of `SEED_DEMO_PASSWORD` in `.env` if you set one, otherwise the
+seeder generates a random one. The seeder also generates fresh credentials for the sandbox CRM
+connections, which work only against the built-in simulators. It prints the password and writes
+everything to `storage/app/private/demo-credentials.txt`:
+
+```bash
+cat storage/app/private/demo-credentials.txt                            # composer dev
+docker compose exec app cat storage/app/private/demo-credentials.txt    # Docker
+```
+
+The accounts exist only in your local demo database.
 
 | Email | Role | Company | CRM |
 | --- | --- | --- | --- |
@@ -149,6 +161,7 @@ Settings specific to PropertyLink, besides the standard Laravel ones in `.env.ex
 | `IMPORT_UPLOAD_MAX_KB` | `10240` | Largest accepted upload. |
 | `SEED_PROPERTIES_PER_COMPANY` | `1500` | Size of each seeded company's portfolio. |
 | `SEED_ON_FIRST_RUN` | `true` | Docker only: seed when the database has no companies. |
+| `SEED_DEMO_PASSWORD` | empty | Password for the seeded demo accounts. Empty: the seeder generates one. |
 
 Every CRM setting lives in `config/crm.php`. A connection's own *API base URL* overrides the simulator URL,
 so a connection can point at any server that speaks the provider's API.
@@ -259,11 +272,12 @@ with the common record structure.
 ## API
 
 The JSON API lives under `/api/v1`. Authenticate with a bearer token, which you can create in **User
-settings → API tokens** or request like this:
+settings → API tokens** or request like this, with `DEMO_PASSWORD` set to the
+[demo account password](#demo-accounts):
 
 ```bash
 TOKEN=$(curl -s -X POST http://localhost:8080/api/v1/auth/token \
-  -d email=manager@northfield.test -d password=***REMOVED*** -d device_name=cli | jq -r .token)
+  -d email=manager@northfield.test --data-urlencode "password=$DEMO_PASSWORD" -d device_name=cli | jq -r .token)
 
 curl -s "http://localhost:8080/api/v1/properties?status=for_sale&min_bedrooms=3&sort=asking_price&direction=desc" \
   -H 'Accept: application/json' -H "Authorization: Bearer $TOKEN" | jq '.data[0]'
@@ -299,7 +313,7 @@ them against MySQL in Docker:
 docker run --rm --network propertylink_default --entrypoint sh \
   -e APP_KEY="$(grep '^APP_KEY=' .env | cut -d= -f2-)" \
   -e DB_CONNECTION=mysql -e DB_HOST=mysql -e DB_DATABASE=propertylink_testing \
-  -e DB_USERNAME=propertylink -e DB_PASSWORD= \
+  -e DB_USERNAME=propertylink -e DB_PASSWORD="$(grep '^DB_PASSWORD=' .env | cut -d= -f2-)" \
   propertylink-app -c 'touch .env && composer install -q && php vendor/bin/pest'
 ```
 

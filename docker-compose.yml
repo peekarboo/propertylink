@@ -8,7 +8,7 @@ x-environment: &environment
   DB_PORT: 3306
   DB_DATABASE: ${DB_DATABASE:-propertylink}
   DB_USERNAME: ${DB_USERNAME:-propertylink}
-  DB_PASSWORD: ${DB_PASSWORD}
+  DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
   REDIS_HOST: redis
   CACHE_STORE: redis
   QUEUE_CONNECTION: redis
@@ -60,7 +60,7 @@ services:
     environment:
       MYSQL_DATABASE: ${DB_DATABASE:-propertylink}
       MYSQL_USER: ${DB_USERNAME:-propertylink}
-      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
       MYSQL_RANDOM_ROOT_PASSWORD: "yes"
     volumes:
       - mysql:/var/lib/mysql

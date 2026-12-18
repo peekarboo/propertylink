@@ -50,16 +50,16 @@ class SampleDatasetBuilder
             $json = $formatter->toJsonDocument([...$records, ...$invalid]);
             $this->breakStatus($provider, $json);
             $this->writeJson("{$dir}/{$name}.json", $json);
-            $manifest[] = $this->entry("{$provider->value}/{$name}.json", $provider, 'json', count($records) + count($invalid) + 1,
+            $manifest[] = $this->entry("{$provider->value}/{$name}.json", $provider, 'json', count($records) + count($invalid) + 1, count($invalid) + 1,
                 sprintf('%s JSON export: %d valid records, %d invalid records (missing postcode, bad reference, too many bedrooms, invalid owner email, unknown status).', $provider->label(), count($records), count($invalid) + 1));
 
             CsvReader::write("{$dir}/{$name}.csv", $formatter->toCsvRows([...$records, ...$invalid]));
-            $manifest[] = $this->entry("{$provider->value}/{$name}.csv", $provider, 'csv', count($records) + count($invalid),
+            $manifest[] = $this->entry("{$provider->value}/{$name}.csv", $provider, 'csv', count($records) + count($invalid), count($invalid),
                 sprintf('%s CSV export of the same records, in its flat CSV layout. Importing after the JSON file shows them as unchanged.', $provider->label()));
 
             $updated = $this->updates($records, $formatter, (new PortfolioGenerator(800 + $index))->generate(10, $formatter, 8001 + self::RECORDS_PER_FILE + 50, 31001));
             $this->writeJson("{$dir}/{$name}-update.json", $formatter->toJsonDocument($updated));
-            $manifest[] = $this->entry("{$provider->value}/{$name}-update.json", $provider, 'json', count($updated),
+            $manifest[] = $this->entry("{$provider->value}/{$name}-update.json", $provider, 'json', count($updated), 0,
                 sprintf('%s follow-up export: 25 existing records with price or status changes plus 10 new records. Import after %s.json.', $provider->label(), $name));
         }
 
@@ -73,7 +73,7 @@ class SampleDatasetBuilder
         foreach ($overlap as $provider => $records) {
             $formatter = $this->registry->formatter($provider);
             $this->writeJson("{$directory}/overlap/{$provider}.json", $formatter->toJsonDocument($records));
-            $manifest[] = $this->entry("overlap/{$provider}.json", CrmProvider::from($provider), 'json', count($records),
+            $manifest[] = $this->entry("overlap/{$provider}.json", CrmProvider::from($provider), 'json', count($records), 0,
                 sprintf('The same %d physical properties as held in %s, with its own identifiers and address format. Matching across providers is a future extension.', count($records), CrmProvider::from($provider)->label()));
         }
 
@@ -168,9 +168,16 @@ class SampleDatasetBuilder
         return [...$changed, ...$new];
     }
 
-    private function entry(string $file, CrmProvider $provider, string $format, int $records, string $description): array
+    private function entry(string $file, CrmProvider $provider, string $format, int $records, int $invalid, string $description): array
     {
-        return compact('file', 'format', 'records', 'description') + ['provider' => $provider->value];
+        return [
+            'file' => $file,
+            'provider' => $provider->value,
+            'format' => $format,
+            'records' => $records,
+            'invalid_records' => $invalid,
+            'description' => $description,
+        ];
     }
 
     private function writeJson(string $path, array $data): void

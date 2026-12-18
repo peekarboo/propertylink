@@ -33,12 +33,19 @@ class ImportStarter
             'status' => ImportStatus::Pending,
         ]);
 
-        $import->stored_path = $file->storeAs(
-            'imports/'.$company->public_id,
-            $import->public_id.'.'.$type->value,
-            'local',
-        );
-        $import->save();
+        try {
+            $import->stored_path = $file->storeAs(
+                'imports/'.$company->public_id,
+                $import->public_id.'.'.$type->value,
+                'local',
+            );
+            $import->save();
+        } catch (\Throwable $e) {
+            // Leave no pending import behind for a file that was never stored.
+            $import->delete();
+
+            throw $e;
+        }
 
         ProcessDataImport::dispatch($import->getKey());
 

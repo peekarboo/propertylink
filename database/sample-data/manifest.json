@@ -1,0 +1,89 @@
+{
+    "description": "Synthetic PropertyLink sample datasets. All names, contact details, UPRNs and identifiers are fictional.",
+    "files": [
+        {
+            "file": "estateconnect/properties.json",
+            "format": "json",
+            "records": 155,
+            "description": "EstateConnect JSON export: 150 valid records, 5 invalid records (missing postcode, bad reference, too many bedrooms, invalid owner email, unknown status).",
+            "provider": "estateconnect"
+        },
+        {
+            "file": "estateconnect/properties.csv",
+            "format": "csv",
+            "records": 154,
+            "description": "EstateConnect CSV export of the same records, in its flat CSV layout. Importing after the JSON file shows them as unchanged.",
+            "provider": "estateconnect"
+        },
+        {
+            "file": "estateconnect/properties-update.json",
+            "format": "json",
+            "records": 35,
+            "description": "EstateConnect follow-up export: 25 existing records with price or status changes plus 10 new records. Import after properties.json.",
+            "provider": "estateconnect"
+        },
+        {
+            "file": "propertyflow/listings.json",
+            "format": "json",
+            "records": 155,
+            "description": "PropertyFlow JSON export: 150 valid records, 5 invalid records (missing postcode, bad reference, too many bedrooms, invalid owner email, unknown status).",
+            "provider": "propertyflow"
+        },
+        {
+            "file": "propertyflow/listings.csv",
+            "format": "csv",
+            "records": 154,
+            "description": "PropertyFlow CSV export of the same records, in its flat CSV layout. Importing after the JSON file shows them as unchanged.",
+            "provider": "propertyflow"
+        },
+        {
+            "file": "propertyflow/listings-update.json",
+            "format": "json",
+            "records": 35,
+            "description": "PropertyFlow follow-up export: 25 existing records with price or status changes plus 10 new records. Import after listings.json.",
+            "provider": "propertyflow"
+        },
+        {
+            "file": "realtybase/properties.json",
+            "format": "json",
+            "records": 155,
+            "description": "RealtyBase JSON export: 150 valid records, 5 invalid records (missing postcode, bad reference, too many bedrooms, invalid owner email, unknown status).",
+            "provider": "realtybase"
+        },
+        {
+            "file": "realtybase/properties.csv",
+            "format": "csv",
+            "records": 154,
+            "description": "RealtyBase CSV export of the same records, in its flat CSV layout. Importing after the JSON file shows them as unchanged.",
+            "provider": "realtybase"
+        },
+        {
+            "file": "realtybase/properties-update.json",
+            "format": "json",
+            "records": 35,
+            "description": "RealtyBase follow-up export: 25 existing records with price or status changes plus 10 new records. Import after properties.json.",
+            "provider": "realtybase"
+        },
+        {
+            "file": "overlap/estateconnect.json",
+            "format": "json",
+            "records": 40,
+            "description": "The same 40 physical properties as held in EstateConnect, with its own identifiers and address format. Matching across providers is a future extension.",
+            "provider": "estateconnect"
+        },
+        {
+            "file": "overlap/propertyflow.json",
+            "format": "json",
+            "records": 40,
+            "description": "The same 40 physical properties as held in PropertyFlow, with its own identifiers and address format. Matching across providers is a future extension.",
+            "provider": "propertyflow"
+        },
+        {
+            "file": "overlap/realtybase.json",
+            "format": "json",
+            "records": 40,
+            "description": "The same 40 physical properties as held in RealtyBase, with its own identifiers and address format. Matching across providers is a future extension.",
+            "provider": "realtybase"
+        }
+    ]
+}

@@ -1,0 +1,2021 @@
+{
+    "provider": "EstateConnect",
+    "schemaVersion": "2.1",
+    "properties": [
+        {
+            "propertyId": "EC-PRP-008001",
+            "marketing": {
+                "status": "Completed",
+                "department": "Sales",
+                "askingPrice": {
+                    "amount": 230000,
+                    "currency": "GBP"
+                },
+                "rent": null,
+                "listedOn": "2025-07-07"
+            },
+            "address": {
+                "subBuilding": null,
+                "buildingName": null,
+                "buildingNumber": "154",
+                "thoroughfare": "Queens Avenue",
+                "dependentLocality": null,
+                "postTown": "Nottingham",
+                "county": "Nottinghamshire",
+                "postcode": "NG20 4JK",
+                "uprn": "900070000000"
+            },
+            "attributes": {
+                "type": "Terraced",
+                "bedrooms": 4,
+                "bathrooms": 3,
+                "tenure": "Freehold"
+            },
+            "description": "A 4 bedroom terraced house in Nottingham, close to local amenities.",
+            "owners": [
+                {
+                    "contactId": "EC-CON-030001",
+                    "roles": [
+                        "Vendor"
+                    ],
+                    "primary": true,
+                    "name": {
+                        "title": null,
+                        "forename": "Nick",
+                        "surname": "Young"
+                    },
+                    "organisation": null,
+                    "contact": {
+                        "email": null,
+                        "phone": null,
+                        "mobile": "07700 900520"
+                    }
+                }
+            ],
+            "audit": {
+                "createdAt": "2025-07-03T03:43:00Z",
+                "modifiedAt": "2026-03-20T03:12:00Z"
+            }
+        },
+        {
+            "propertyId": "EC-PRP-008002",
+            "marketing": {
+                "status": "Withdrawn",
+                "department": "Sales",
+                "askingPrice": null,
+                "rent": {
+                    "amount": 3175,
+                    "frequency": "Monthly"
+                },
+                "listedOn": "2024-06-09"
+            },
+            "address": {
+                "subBuilding": null,
+                "buildingName": null,
+                "buildingNumber": "10",
+                "thoroughfare": "Rectory Close",
+                "dependentLocality": null,
+                "postTown": "Reading",
+                "county": "Berkshire",
+                "postcode": "RG19 5EM",
+                "uprn": "900070000001"
+            },
+            "attributes": {
+                "type": "Detached",
+                "bedrooms": 3,
+                "bathrooms": 1,
+                "tenure": null
+            },
+            "description": "A 3 bedroom detached house in Reading, offered with no onward chain.",
+            "owners": [
+                {
+                    "contactId": "EC-CON-030002",
+                    "roles": [
+                        "Landlord"
+                    ],
+                    "primary": true,
+                    "name": {
+                        "title": null,
+                        "forename": "Theo",
+                        "surname": "Phillips"
+                    },
+                    "organisation": null,
+                    "contact": {
+                        "email": null,
+                        "phone": null,
+                        "mobile": "07700 900027"
+                    }
+                }
+            ],
+            "audit": {
+                "createdAt": "2024-05-22T06:45:00Z",
+                "modifiedAt": "2025-11-28T00:11:00Z"
+            }
+        },
+        {
+            "propertyId": "EC-PRP-008003",
+            "marketing": {
+                "status": "ForSale",
+                "department": "Sales",
+                "askingPrice": {
+                    "amount": 250000,
+                    "currency": "GBP"
+                },
+                "rent": null,
+                "listedOn": "2026-04-07"
+            },
+            "address": {
+                "subBuilding": null,
+                "buildingName": null,
+                "buildingNumber": "2",
+                "thoroughfare": "Elm Grove",
+                "dependentLocality": null,
+                "postTown": "Chester",
+                "county": null,
+                "postcode": "CH22 3KB",
+                "uprn": "900070000002"
+            },
+            "attributes": {
+                "type": "Terraced",
+                "bedrooms": 2,
+                "bathrooms": 2,
+                "tenure": "Freehold"
+            },
+            "description": null,
+            "owners": [
+                {
+                    "contactId": "EC-CON-030003",
+                    "roles": [
+                        "Vendor"
+                    ],
+                    "primary": true,
+                    "name": {
+                        "title": "Miss",
+                        "forename": "Bethany",
+                        "surname": "Evans"
+                    },
+                    "organisation": null,
+                    "contact": {
+                        "email": "bethany.evans238@example.com",
+                        "phone": null,
+                        "mobile": null
+                    }
+                }
+            ],
+            "audit": {
+                "createdAt": "2026-04-05T06:25:00Z",
+                "modifiedAt": "2026-11-27T17:32:00Z"
+            }
+        },
+        {
+            "propertyId": "EC-PRP-008004",
+            "marketing": {
+                "status": "Withdrawn",
+                "department": "Sales",
+                "askingPrice": {
+                    "amount": 405000,
+                    "currency": "GBP"
+                },
+                "rent": null,
+                "listedOn": "2025-08-19"
+            },
+            "address": {
+                "subBuilding": null,
+                "buildingName": null,
+                "buildingNumber": "26",
+                "thoroughfare": "Victoria Terrace",
+                "dependentLocality": null,
+                "postTown": "Canterbury",
+                "county": "Kent",
+                "postcode": "CT25 7JF",
+                "uprn": "900070000003"
+            },
+            "attributes": {
+                "type": "Terraced",
+                "bedrooms": 5,
+                "bathrooms": null,
+                "tenure": "Freehold"
+            },
+            "description": "A 5 bedroom terraced house in Canterbury, within walking distance of the station.",
+            "owners": [
+                {
+                    "contactId": "EC-CON-030004",
+                    "roles": [
+                        "Vendor"
+                    ],
+                    "primary": true,
+                    "name": {
+                        "title": "Miss",
+                        "forename": "Alexandra",
+                        "surname": "Martin"
+                    },
+                    "organisation": null,
+                    "contact": {
+                        "email": null,
+                        "phone": "01632 960719",
+                        "mobile": "07700 900366"
+                    }
+                }
+            ],
+            "audit": {
+                "createdAt": "2025-08-16T18:43:00Z",
+                "modifiedAt": "2026-08-23T12:30:00Z"
+            }
+        },
+        {
+            "propertyId": "EC-PRP-008005",
+            "marketing": {
+                "status": "SoldSTC",
+                "department": "Sales",
+                "askingPrice": {
+                    "amount": 115000,
+                    "currency": "GBP"
+                },
+                "rent": null,
+                "listedOn": "2024-04-22"
+            },
+            "address": {
+                "subBuilding": "Flat 38",
+                "buildingName": "Meadow Heights",
+                "buildingNumber": "10",
+                "thoroughfare": "Hawthorn Crescent",
+                "dependentLocality": null,
+                "postTown": "Chester",
+                "county": "Cheshire",
+                "postcode": "CH22 9WX",
+                "uprn": "900070000004"
+            },
+            "attributes": {
+                "type": "Maisonette",
+                "bedrooms": 1,
+                "bathrooms": 1,
+                "tenure": "Leasehold"
+            },
+            "description": "A 1 bedroom maisonette in Chester, offered with no onward chain.",
+            "owners": [
+                {
+                    "contactId": "EC-CON-030005",
+                    "roles": [
+                        "Vendor"
+                    ],
+                    "primary": true,
+                    "name": {
+                        "title": "Dr",
+                        "forename": "Ian",
+                        "surname": "Mason"
+                    },
+                    "organisation": null,
+                    "contact": {
+                        "email": "ian.mason365@example.com",
+                        "phone": null,
+                        "mobile": "07700 900633"
+                    }
+                }
+            ],
+            "audit": {
+                "createdAt": "2024-04-10T06:12:00Z",
+                "modifiedAt": "2025-05-18T17:28:00Z"
+            }
+        },
+        {
+            "propertyId": "EC-PRP-008006",
+            "marketing": {
+                "status": "Withdrawn",
+                "department": "Sales",
+                "askingPrice": null,
+                "rent": {
+                    "amount": 1050,
+                    "frequency": "Monthly"
+                },
+                "listedOn": "2024-10-11"
+            },
+            "address": {
+                "subBuilding": null,
+                "buildingName": null,
+                "buildingNumber": "183",
+                "thoroughfare": "Oak Gardens",
+                "dependentLocality": null,
+                "postTown": "Leicester",
+                "county": null,
+                "postcode": "LE15 6SD",
+                "uprn": "900070000005"
+            },
+            "attributes": {
+                "type": "Terraced",
+                "bedrooms": 3,
+                "bathrooms": 1,
+                "tenure": "Freehold"
+            },
+            "description": "A 3 bedroom terraced house in Leicester, recently refurbished throughout.",
+            "owners": [
+                {
+                    "contactId": "EC-CON-030002",
+                    "roles": [
+                        "Landlord"
+                    ],
+                    "primary": true,
+                    "name": {
+                        "title": null,
+                        "forename": "Theo",
+                        "surname": "Phillips"
+                    },
+                    "organisation": null,
+                    "contact": {
+                        "email": null,
+                        "phone": null,
+                        "mobile": "07700 900027"
+                    }
+                }
+            ],
+            "audit": {
+                "createdAt": "2024-10-05T10:17:00Z",
+                "modifiedAt": "2026-07-24T04:21:00Z"
+            }
+        },
+        {
+            "propertyId": "EC-PRP-008007",
+            "marketing": {
+                "status": "LetAgreed",
+                "department": "Lettings",
+                "askingPrice": null,
+                "rent": {
+                    "amount": 1700,
+                    "frequency": "Monthly"
+                },
+                "listedOn": "2025-09-28"
+            },
+            "address": {
+                "subBuilding": "Flat 35",
+                "buildingName": "Orchard House",
+                "buildingNumber": null,
+                "thoroughfare": "Park Drive",
+                "dependentLocality": null,
+                "postTown": "Guildford",
+                "county": "Surrey",
+                "postcode": "GU9 5JU",
+                "uprn": "900070000006"
+            },
+            "attributes": {
+                "type": "Maisonette",
+                "bedrooms": 3,
+                "bathrooms": 2,
+                "tenure": "Leasehold"
+            },
+            "description": "A 3 bedroom maisonette in Guildford, with off-street parking.",
+            "owners": [
+                {
+                    "contactId": "EC-CON-030006",
+                    "roles": [
+                        "Landlord"
+                    ],
+                    "primary": true,
+                    "name": {
+                        "title": "Ms",
+                        "forename": "Holly",
+                        "surname": "Lee"
+                    },
+                    "organisation": null,
+                    "contact": {
+                        "email": "holly.lee424@example.com",
+                        "phone": "01632 960492",
+                        "mobile": "07700 900013"
+                    }
+                }
+            ],
+            "audit": {
+                "createdAt": "2025-09-16T14:08:00Z",
+                "modifiedAt": "2026-01-25T18:46:00Z"
+            }
+        },
+        {
+            "propertyId": "EC-PRP-008008",
+            "marketing": {
+                "status": "Tenanted",
+                "department": "Lettings",
+                "askingPrice": null,
+                "rent": {
+                    "amount": 650,
+                    "frequency": "Monthly"
+                },
+                "listedOn": "2023-08-05"
+            },
+            "address": {
+                "subBuilding": "Flat 1",
+                "buildingName": "Victoria Point",
+                "buildingNumber": "99",
+                "thoroughfare": "Westfield Place",
+                "dependentLocality": null,
+                "postTown": "Leicester",
+                "county": "Leicestershire",
+                "postcode": "LE5 9GN",
+                "uprn": "900070000007"
+            },
+            "attributes": {
+                "type": "Flat",
+                "bedrooms": 2,
+                "bathrooms": null,
+                "tenure": null
+            },
+            "description": "A 2 bedroom flat in Leicester, within walking distance of the station.",
+            "owners": [
+                {
+                    "contactId": "EC-CON-030007",
+                    "roles": [
+                        "Landlord"
+                    ],
+                    "primary": true,
+                    "name": {
+                        "title": "Miss",
+                        "forename": "Millie",
+                        "surname": "Hunter"
+                    },
+                    "organisation": null,
+                    "contact": {
+                        "email": "millie.hunter205@example.com",
+                        "phone": null,
+                        "mobile": "07700 900183"
+                    }
+                },
+                {
+                    "contactId": "EC-CON-030008",
+                    "roles": [
+                        "Landlord"
+                    ],
+                    "primary": false,
+                    "name": {
+                        "title": null,
+                        "forename": "Ellie",
+                        "surname": "Hunter"
+                    },
+                    "organisation": null,
+                    "contact": {
+                        "email": "ellie.hunter112@example.net",
+                        "phone": "01632 960032",
+                        "mobile": "07700 900405"
+                    }
+                }
+            ],
+            "audit": {
+                "createdAt": "2023-07-23T18:50:00Z",
+                "modifiedAt": "2024-08-17T19:45:00Z"
+            }
+        },
+        {
+            "propertyId": "EC-PRP-008009",
+            "marketing": {
+                "status": "LetAgreed",
+                "department": "Lettings",
+                "askingPrice": null,
+                "rent": {
+                    "amount": 775,
+                    "frequency": "Monthly"
+                },
+                "listedOn": "2023-10-22"
+            },
+            "address": {
+                "subBuilding": "Flat 26",
+                "buildingName": "Chestnut Wharf",
+                "buildingNumber": "74",
+                "thoroughfare": "Manor Road",
+                "dependentLocality": null,
+                "postTown": "Bristol",
+                "county": "Bristol",
+                "postcode": "BS23 6JV",
+                "uprn": "900070000008"
+            },
+            "attributes": {
+                "type": "Studio",
+                "bedrooms": 0,
+                "bathrooms": 1,
+                "tenure": "Leasehold"
+            },
+            "description": "A studio in Bristol, with a private rear garden.",
+            "owners": [
+                {
+                    "contactId": "EC-CON-030009",
+                    "roles": [
+                        "Landlord"
+                    ],
+                    "primary": true,
+                    "name": {
+                        "title": null,
+                        "forename": "Riley",
+                        "surname": "White"
+                    },
+                    "organisation": null,
+                    "contact": {
+                        "email": null,
+                        "phone": null,
+                        "mobile": null
+                    }
+                },
+                {
+                    "contactId": "EC-CON-030010",
+                    "roles": [
+                        "Landlord"
+                    ],
+                    "primary": false,
+                    "name": {
+                        "title": null,
+                        "forename": "Anthony",
+                        "surname": "White"
+                    },
+                    "organisation": null,
+                    "contact": {
+                        "email": "anthony.white792@example.org",
+                        "phone": "01632 960894",
+                        "mobile": null
+                    }
+                }
+            ],
+            "audit": {
+                "createdAt": "2023-10-22T17:22:00Z",
+                "modifiedAt": "2026-10-14T13:05:00Z"
+            }
+        },
+        {
+            "propertyId": "EC-PRP-008010",
+            "marketing": {
+                "status": "Withdrawn",
+                "department": "Sales",
+                "askingPrice": {
+                    "amount": 160000,
+                    "currency": "GBP"
+                },
+                "rent": null,
+                "listedOn": "2023-05-07"
+            },
+            "address": {
+                "subBuilding": null,
+                "buildingName": null,
+                "buildingNumber": "37",
+                "thoroughfare": "Park Place",
+                "dependentLocality": "Abbeyfield",
+                "postTown": "Lincoln",
+                "county": "Lincolnshire",
+                "postcode": "LN27 4RF",
+                "uprn": "900070000009"
+            },
+            "attributes": {
+                "type": "EndTerrace",
+                "bedrooms": 2,
+                "bathrooms": 1,
+                "tenure": "Freehold"
+            },
+            "description": "A 2 bedroom end of terrace house in Lincoln, offered with no onward chain.",
+            "owners": [
+                {
+                    "contactId": "EC-CON-030011",
+                    "roles": [
+                        "Vendor"
+                    ],
+                    "primary": true,
+                    "name": {
+                        "title": "Dr",
+                        "forename": "Andy",
+                        "surname": "Gray"
+                    },
+                    "organisation": null,
+                    "contact": {
+                        "email": "andy.gray794@example.net",
+                        "phone": null,
+                        "mobile": "07700 900016"
+                    }
+                },
+                {
+                    "contactId": "EC-CON-030012",
+                    "roles": [
+                        "Vendor"
+                    ],
+                    "primary": false,
+                    "name": {
+                        "title": "Ms",
+                        "forename": "Patricia",
+                        "surname": "Gray"
+                    },
+                    "organisation": null,
+                    "contact": {
+                        "email": "patricia.gray755@example.com",
+                        "phone": "01632 960045",
+                        "mobile": "07700 900827"
+                    }
+                }
+            ],
+            "audit": {
+                "createdAt": "2023-04-28T00:03:00Z",
+                "modifiedAt": "2023-12-04T05:58:00Z"
+            }
+        },
+        {
+            "propertyId": "EC-PRP-008011",
+            "marketing": {
+                "status": "Tenanted",
+                "department": "Lettings",
+                "askingPrice": null,
+                "rent": {
+                    "amount": 1100,
+                    "frequency": "Monthly"
+                },
+                "listedOn": "2025-05-04"
+            },
+            "address": {
+                "subBuilding": null,
+                "buildingName": null,
+                "buildingNumber": "57",
+                "thoroughfare": "Victoria Place",
+                "dependentLocality": null,
+                "postTown": "Sheffield",
+                "county": "South Yorkshire",
+                "postcode": "S27 1RN",
+                "uprn": "900070000010"
+            },
+            "attributes": {
+                "type": "Cottage",
+                "bedrooms": 2,
+                "bathrooms": 1,
+                "tenure": null
+            },
+            "description": "A 2 bedroom cottage in Sheffield, offered with no onward chain.",
+            "owners": [
+                {
+                    "contactId": "EC-CON-030013",
+                    "roles": [
+                        "Landlord"
+                    ],
+                    "primary": true,
+                    "name": {
+                        "title": "Mr",
+                        "forename": "Elliott",
+                        "surname": "Williams"
+                    },
+                    "organisation": null,
+                    "contact": {
+                        "email": "elliott.williams28@example.org",
+                        "phone": "01632 960450",
+                        "mobile": "07700 900417"
+                    }
+                }
+            ],
+            "audit": {
+                "createdAt": "2025-04-19T08:24:00Z",
+                "modifiedAt": "2026-07-08T04:57:00Z"
+            }
+        },
+        {
+            "propertyId": "EC-PRP-008012",
+            "marketing": {
+                "status": "Tenanted",
+                "department": "Lettings",
+                "askingPrice": null,
+                "rent": {
+                    "amount": 1200,
+                    "frequency": "Monthly"
+                },
+                "listedOn": "2022-01-04"
+            },
+            "address": {
+                "subBuilding": null,
+                "buildingName": null,
+                "buildingNumber": "177",
+                "thoroughfare": "Springfield Place",
+                "dependentLocality": "Northgate",
+                "postTown": "Nottingham",
+                "county": "Nottinghamshire",
+                "postcode": "NG22 6YQ",
+                "uprn": "900070000011"
+            },
+            "attributes": {
+                "type": "Bungalow",
+                "bedrooms": 2,
+                "bathrooms": 2,
+                "tenure": null
+            },
+            "description": "A 2 bedroom bungalow in Nottingham, recently refurbished throughout.",
+            "owners": [
+                {
+                    "contactId": "EC-CON-030014",
+                    "roles": [
+                        "Landlord"
+                    ],
+                    "primary": true,
+                    "name": {
+                        "title": "Ms",
+                        "forename": "Olivia",
+                        "surname": "Harrison"
+                    },
+                    "organisation": null,
+                    "contact": {
+                        "email": "olivia.harrison738@example.com",
+                        "phone": "01632 960817",
+                        "mobile": "07700 900841"
+                    }
+                }
+            ],
+            "audit": {
+                "createdAt": "2021-12-23T10:59:00Z",
+                "modifiedAt": "2025-04-06T22:56:00Z"
+            }
+        },
+        {
+            "propertyId": "EC-PRP-008013",
+            "marketing": {
+                "status": "Tenanted",
+                "department": "Lettings",
+                "askingPrice": null,
+                "rent": {
+                    "amount": 287,
+                    "frequency": "Weekly"
+                },
+                "listedOn": "2021-05-02"
+            },
+            "address": {
+                "subBuilding": null,
+                "buildingName": null,
+                "buildingNumber": "20",
+                "thoroughfare": "Mill Avenue",
+                "dependentLocality": null,
+                "postTown": "Lincoln",
+                "county": "Lincolnshire",
+                "postcode": "LN1 5MN",
+                "uprn": null
+            },
+            "attributes": {
+                "type": "SemiDetached",
+                "bedrooms": 4,
+                "bathrooms": 3,
+                "tenure": "Freehold"
+            },
+            "description": "A 4 bedroom semi-detached house in Lincoln, recently refurbished throughout.",
+            "owners": [
+                {
+                    "contactId": "EC-CON-030015",
+                    "roles": [
+                        "Landlord"
+                    ],
+                    "primary": true,
+                    "name": {
+                        "title": "Mr",
+                        "forename": "Quentin",
+                        "surname": "Allen"
+                    },
+                    "organisation": null,
+                    "contact": {
+                        "email": "quentin.allen77@example.com",
+                        "phone": null,
+                        "mobile": "07700 900534"
+                    }
+                }
+            ],
+            "audit": {
+                "createdAt": "2021-04-27T18:07:00Z",
+                "modifiedAt": "2026-11-18T04:08:00Z"
+            }
+        },
+        {
+            "propertyId": "EC-PRP-008014",
+            "marketing": {
+                "status": "Withdrawn",
+                "department": "Sales",
+                "askingPrice": {
+                    "amount": 355000,
+                    "currency": "GBP"
+                },
+                "rent": null,
+                "listedOn": "2024-04-13"
+            },
+            "address": {
+                "subBuilding": null,
+                "buildingName": null,
+                "buildingNumber": "176",
+                "thoroughfare": "Highfield Avenue",
+                "dependentLocality": "Southfields",
+                "postTown": "York",
+                "county": "North Yorkshire",
+                "postcode": "YO24 4OA",
+                "uprn": "900070000012"
+            },
+            "attributes": {
+                "type": "SemiDetached",
+                "bedrooms": 3,
+                "bathrooms": 2,
+                "tenure": "Freehold"
+            },
+            "description": null,
+            "owners": [
+                {
+                    "contactId": "EC-CON-030016",
+                    "roles": [
+                        "Vendor"
+                    ],
+                    "primary": true,
+                    "name": {
+                        "title": "Ms",
+                        "forename": "Tara",
+                        "surname": "Smith"
+                    },
+                    "organisation": null,
+                    "contact": {
+                        "email": null,
+                        "phone": null,
+                        "mobile": "07700 900835"
+                    }
+                }
+            ],
+            "audit": {
+                "createdAt": "2024-03-26T04:14:00Z",
+                "modifiedAt": "2026-08-06T14:25:00Z"
+            }
+        },
+        {
+            "propertyId": "EC-PRP-008015",
+            "marketing": {
+                "status": "Completed",
+                "department": "Sales",
+                "askingPrice": {
+                    "amount": 815000,
+                    "currency": "GBP"
+                },
+                "rent": null,
+                "listedOn": "2021-08-28"
+            },
+            "address": {
+                "subBuilding": null,
+                "buildingName": "Fern Cottage",
+                "buildingNumber": null,
+                "thoroughfare": "Hillside Gardens",
+                "dependentLocality": null,
+                "postTown": "Guildford",
+                "county": "Surrey",
+                "postcode": "GU9 4RC",
+                "uprn": null
+            },
+            "attributes": {
+                "type": "Detached",
+                "bedrooms": 3,
+                "bathrooms": null,
+                "tenure": "Freehold"
+            },
+            "description": "A 3 bedroom detached house in Guildford, close to local amenities.",
+            "owners": [
+                {
+                    "contactId": "EC-CON-030017",
+                    "roles": [
+                        "Vendor"
+                    ],
+                    "primary": true,
+                    "name": {
+                        "title": null,
+                        "forename": "Louis",
+                        "surname": "Williams"
+                    },
+                    "organisation": null,
+                    "contact": {
+                        "email": "louis.williams239@example.net",
+                        "phone": "01632 960865",
+                        "mobile": null
+                    }
+                },
+                {
+                    "contactId": "EC-CON-030018",
+                    "roles": [
+                        "Vendor"
+                    ],
+                    "primary": false,
+                    "name": {
+                        "title": "Mrs",
+                        "forename": "Teagan",
+                        "surname": "Williams"
+                    },
+                    "organisation": null,
+                    "contact": {
+                        "email": "teagan.williams76@example.com",
+                        "phone": null,
+                        "mobile": "07700 900812"
+                    }
+                }
+            ],
+            "audit": {
+                "createdAt": "2021-08-12T06:43:00Z",
+                "modifiedAt": "2025-08-17T18:06:00Z"
+            }
+        },
+        {
+            "propertyId": "EC-PRP-008016",
+            "marketing": {
+                "status": "LetAgreed",
+                "department": "Lettings",
+                "askingPrice": null,
+                "rent": {
+                    "amount": 2950,
+                    "frequency": "Monthly"
+                },
+                "listedOn": "2021-02-22"
+            },
+            "address": {
+                "subBuilding": null,
+                "buildingName": null,
+                "buildingNumber": "141",
+                "thoroughfare": "Beech Street",
+                "dependentLocality": null,
+                "postTown": "Canterbury",
+                "county": "Kent",
+                "postcode": "CT12 4DE",
+                "uprn": "900070000013"
+            },
+            "attributes": {
+                "type": "Detached",
+                "bedrooms": 5,
+                "bathrooms": 3,
+                "tenure": null
+            },
+            "description": "A 5 bedroom detached house in Canterbury, recently refurbished throughout.",
+            "owners": [
+                {
+                    "contactId": "EC-CON-030019",
+                    "roles": [
+                        "Landlord"
+                    ],
+                    "primary": true,
+                    "name": {
+                        "title": "Dr",
+                        "forename": "Craig",
+                        "surname": "Wilson"
+                    },
+                    "organisation": null,
+                    "contact": {
+                        "email": "craig.wilson895@example.com",
+                        "phone": "01632 960785",
+                        "mobile": null
+                    }
+                }
+            ],
+            "audit": {
+                "createdAt": "2021-02-18T02:53:00Z",
+                "modifiedAt": "2025-01-17T03:04:00Z"
+            }
+        },
+        {
+            "propertyId": "EC-PRP-008017",
+            "marketing": {
+                "status": "LetAgreed",
+                "department": "Lettings",
+                "askingPrice": null,
+                "rent": {
+                    "amount": 1525,
+                    "frequency": "Monthly"
+                },
+                "listedOn": "2023-08-28"
+            },
+            "address": {
+                "subBuilding": null,
+                "buildingName": null,
+                "buildingNumber": "202",
+                "thoroughfare": "Lime Crescent",
+                "dependentLocality": null,
+                "postTown": "Exeter",
+                "county": "Devon",
+                "postcode": "EX12 6PI",
+                "uprn": "900070000014"
+            },
+            "attributes": {
+                "type": "Cottage",
+                "bedrooms": 2,
+                "bathrooms": 1,
+                "tenure": "Freehold"
+            },
+            "description": "A 2 bedroom cottage in Exeter, close to local amenities.",
+            "owners": [
+                {
+                    "contactId": "EC-CON-030020",
+                    "roles": [
+                        "Landlord"
+                    ],
+                    "primary": true,
+                    "name": {
+                        "title": "Mrs",
+                        "forename": "Hollie",
+                        "surname": "Bell"
+                    },
+                    "organisation": null,
+                    "contact": {
+                        "email": "hollie.bell535@example.com",
+                        "phone": "01632 960520",
+                        "mobile": "07700 900694"
+                    }
+                }
+            ],
+            "audit": {
+                "createdAt": "2023-08-27T18:07:00Z",
+                "modifiedAt": "2026-10-30T15:34:00Z"
+            }
+        },
+        {
+            "propertyId": "EC-PRP-008018",
+            "marketing": {
+                "status": "LetAgreed",
+                "department": "Lettings",
+                "askingPrice": null,
+                "rent": {
+                    "amount": 3075,
+                    "frequency": "Monthly"
+                },
+                "listedOn": "2021-01-21"
+            },
+            "address": {
+                "subBuilding": null,
+                "buildingName": null,
+                "buildingNumber": "88",
+                "thoroughfare": "Hawthorn Place",
+                "dependentLocality": null,
+                "postTown": "Exeter",
+                "county": "Devon",
+                "postcode": "EX7 6PH",
+                "uprn": "900070000015"
+            },
+            "attributes": {
+                "type": "Detached",
+                "bedrooms": 4,
+                "bathrooms": 2,
+                "tenure": "Freehold"
+            },
+            "description": "A 4 bedroom detached house in Exeter, offered with no onward chain.",
+            "owners": [
+                {
+                    "contactId": "EC-CON-030009",
+                    "roles": [
+                        "Landlord"
+                    ],
+                    "primary": true,
+                    "name": {
+                        "title": null,
+                        "forename": "Riley",
+                        "surname": "White"
+                    },
+                    "organisation": null,
+                    "contact": {
+                        "email": null,
+                        "phone": null,
+                        "mobile": null
+                    }
+                }
+            ],
+            "audit": {
+                "createdAt": "2021-01-14T10:30:00Z",
+                "modifiedAt": "2024-10-22T16:30:00Z"
+            }
+        },
+        {
+            "propertyId": "EC-PRP-008019",
+            "marketing": {
+                "status": "ForSale",
+                "department": "Sales",
+                "askingPrice": {
+                    "amount": 440000,
+                    "currency": "GBP"
+                },
+                "rent": null,
+                "listedOn": "2024-01-05"
+            },
+            "address": {
+                "subBuilding": null,
+                "buildingName": null,
+                "buildingNumber": "167",
+                "thoroughfare": "Grange Way",
+                "dependentLocality": "Highbury Park",
+                "postTown": "Leicester",
+                "county": "Leicestershire",
+                "postcode": "LE12 5SO",
+                "uprn": "900070000016"
+            },
+            "attributes": {
+                "type": "Detached",
+                "bedrooms": 6,
+                "bathrooms": 4,
+                "tenure": "Freehold"
+            },
+            "description": "A 6 bedroom detached house in Leicester, recently refurbished throughout.",
+            "owners": [
+                {
+                    "contactId": "EC-CON-030021",
+                    "roles": [
+                        "Vendor"
+                    ],
+                    "primary": true,
+                    "name": {
+                        "title": "Dr",
+                        "forename": "Charles",
+                        "surname": "Gray"
+                    },
+                    "organisation": null,
+                    "contact": {
+                        "email": "charles.gray333@example.net",
+                        "phone": null,
+                        "mobile": null
+                    }
+                }
+            ],
+            "audit": {
+                "createdAt": "2024-01-02T18:18:00Z",
+                "modifiedAt": "2025-07-01T00:05:00Z"
+            }
+        },
+        {
+            "propertyId": "EC-PRP-008020",
+            "marketing": {
+                "status": "LetAgreed",
+                "department": "Lettings",
+                "askingPrice": null,
+                "rent": {
+                    "amount": 925,
+                    "frequency": "Monthly"
+                },
+                "listedOn": "2023-05-01"
+            },
+            "address": {
+                "subBuilding": "Flat 7",
+                "buildingName": "Manor House",
+                "buildingNumber": "58",
+                "thoroughfare": "Hillside Gardens",
+                "dependentLocality": null,
+                "postTown": "Canterbury",
+                "county": "Kent",
+                "postcode": "CT18 7WU",
+                "uprn": "900070000017"
+            },
+            "attributes": {
+                "type": "Flat",
+                "bedrooms": 2,
+                "bathrooms": 2,
+                "tenure": null
+            },
+            "description": "A 2 bedroom flat in Canterbury, recently refurbished throughout.",
+            "owners": [
+                {
+                    "contactId": "EC-CON-030022",
+                    "roles": [
+                        "Landlord"
+                    ],
+                    "primary": true,
+                    "name": {
+                        "title": "Dr",
+                        "forename": "Isla",
+                        "surname": "Lewis"
+                    },
+                    "organisation": null,
+                    "contact": {
+                        "email": "isla.lewis274@example.net",
+                        "phone": null,
+                        "mobile": "07700 900605"
+                    }
+                }
+            ],
+            "audit": {
+                "createdAt": "2023-04-17T18:42:00Z",
+                "modifiedAt": "2024-05-01T05:50:00Z"
+            }
+        },
+        {
+            "propertyId": "EC-PRP-008021",
+            "marketing": {
+                "status": "Tenanted",
+                "department": "Lettings",
+                "askingPrice": null,
+                "rent": {
+                    "amount": 1675,
+                    "frequency": "Monthly"
+                },
+                "listedOn": "2025-01-04"
+            },
+            "address": {
+                "subBuilding": null,
+                "buildingName": null,
+                "buildingNumber": "175",
+                "thoroughfare": "Rectory Drive",
+                "dependentLocality": null,
+                "postTown": "Reading",
+                "county": "Berkshire",
+                "postcode": "RG26 7NY",
+                "uprn": "900070000018"
+            },
+            "attributes": {
+                "type": "EndTerrace",
+                "bedrooms": 3,
+                "bathrooms": 2,
+                "tenure": "Freehold"
+            },
+            "description": "A 3 bedroom end of terrace house in Reading, with a private rear garden.",
+            "owners": [
+                {
+                    "contactId": "EC-CON-030023",
+                    "roles": [
+                        "Landlord"
+                    ],
+                    "primary": true,
+                    "name": {
+                        "title": null,
+                        "forename": "Joe",
+                        "surname": "Hall"
+                    },
+                    "organisation": null,
+                    "contact": {
+                        "email": "joe.hall461@example.net",
+                        "phone": null,
+                        "mobile": null
+                    }
+                }
+            ],
+            "audit": {
+                "createdAt": "2024-12-16T07:10:00Z",
+                "modifiedAt": "2026-11-05T01:22:00Z"
+            }
+        },
+        {
+            "propertyId": "EC-PRP-008022",
+            "marketing": {
+                "status": "Withdrawn",
+                "department": "Sales",
+                "askingPrice": {
+                    "amount": 170000,
+                    "currency": "GBP"
+                },
+                "rent": null,
+                "listedOn": "2026-03-02"
+            },
+            "address": {
+                "subBuilding": "Flat 2",
+                "buildingName": "Chestnut Lodge",
+                "buildingNumber": null,
+                "thoroughfare": "Orchard Place",
+                "dependentLocality": null,
+                "postTown": "Bristol",
+                "county": "Bristol",
+                "postcode": "BS5 5LD",
+                "uprn": "900070000019"
+            },
+            "attributes": {
+                "type": "Maisonette",
+                "bedrooms": 2,
+                "bathrooms": 1,
+                "tenure": "Commonhold"
+            },
+            "description": "A 2 bedroom maisonette in Bristol, close to local amenities.",
+            "owners": [
+                {
+                    "contactId": "EC-CON-030024",
+                    "roles": [
+                        "Vendor"
+                    ],
+                    "primary": true,
+                    "name": {
+                        "title": "Mr",
+                        "forename": "Gordon",
+                        "surname": "Khan"
+                    },
+                    "organisation": null,
+                    "contact": {
+                        "email": "gordon.khan462@example.com",
+                        "phone": null,
+                        "mobile": null
+                    }
+                }
+            ],
+            "audit": {
+                "createdAt": "2026-02-15T04:23:00Z",
+                "modifiedAt": "2026-04-04T23:26:00Z"
+            }
+        },
+        {
+            "propertyId": "EC-PRP-008023",
+            "marketing": {
+                "status": "SoldSTC",
+                "department": "Sales",
+                "askingPrice": {
+                    "amount": 550000,
+                    "currency": "GBP"
+                },
+                "rent": null,
+                "listedOn": "2022-03-29"
+            },
+            "address": {
+                "subBuilding": null,
+                "buildingName": null,
+                "buildingNumber": "142",
+                "thoroughfare": "Kings Drive",
+                "dependentLocality": null,
+                "postTown": "Guildford",
+                "county": "Surrey",
+                "postcode": "GU2 9UD",
+                "uprn": "900070000020"
+            },
+            "attributes": {
+                "type": "Terraced",
+                "bedrooms": 3,
+                "bathrooms": 1,
+                "tenure": "Freehold"
+            },
+            "description": "A 3 bedroom terraced house in Guildford, with off-street parking.",
+            "owners": [
+                {
+                    "contactId": "EC-CON-030025",
+                    "roles": [
+                        "Vendor",
+                        "Landlord"
+                    ],
+                    "primary": true,
+                    "name": {
+                        "title": "Dr",
+                        "forename": "Toby",
+                        "surname": "Edwards"
+                    },
+                    "organisation": null,
+                    "contact": {
+                        "email": "toby.edwards959@example.com",
+                        "phone": null,
+                        "mobile": "07700 900882"
+                    }
+                }
+            ],
+            "audit": {
+                "createdAt": "2022-03-23T21:45:00Z",
+                "modifiedAt": "2025-02-02T20:48:00Z"
+            }
+        },
+        {
+            "propertyId": "EC-PRP-008024",
+            "marketing": {
+                "status": "UnderOffer",
+                "department": "Sales",
+                "askingPrice": {
+                    "amount": 115000,
+                    "currency": "GBP"
+                },
+                "rent": null,
+                "listedOn": "2021-10-31"
+            },
+            "address": {
+                "subBuilding": "Flat 37",
+                "buildingName": "Grange Apartments",
+                "buildingNumber": null,
+                "thoroughfare": "Rectory Terrace",
+                "dependentLocality": null,
+                "postTown": "Lincoln",
+                "county": null,
+                "postcode": "LN17 2YT",
+                "uprn": "900070000021"
+            },
+            "attributes": {
+                "type": "Flat",
+                "bedrooms": 1,
+                "bathrooms": null,
+                "tenure": "Leasehold"
+            },
+            "description": "A 1 bedroom flat in Lincoln, with a private rear garden.",
+            "owners": [
+                {
+                    "contactId": "EC-CON-030026",
+                    "roles": [
+                        "Vendor"
+                    ],
+                    "primary": true,
+                    "name": {
+                        "title": "Mr",
+                        "forename": "Matthew",
+                        "surname": "Gray"
+                    },
+                    "organisation": null,
+                    "contact": {
+                        "email": "matthew.gray865@example.com",
+                        "phone": "01632 960195",
+                        "mobile": null
+                    }
+                }
+            ],
+            "audit": {
+                "createdAt": "2021-10-25T05:16:00Z",
+                "modifiedAt": "2026-09-05T06:09:00Z"
+            }
+        },
+        {
+            "propertyId": "EC-PRP-008025",
+            "marketing": {
+                "status": "SoldSTC",
+                "department": "Sales",
+                "askingPrice": {
+                    "amount": 125000,
+                    "currency": "GBP"
+                },
+                "rent": null,
+                "listedOn": "2022-04-11"
+            },
+            "address": {
+                "subBuilding": "Flat 4",
+                "buildingName": "Manor Point",
+                "buildingNumber": null,
+                "thoroughfare": "Hawthorn Gardens",
+                "dependentLocality": null,
+                "postTown": "Leicester",
+                "county": "Leicestershire",
+                "postcode": "LE16 9PS",
+                "uprn": "900070000022"
+            },
+            "attributes": {
+                "type": "Flat",
+                "bedrooms": 3,
+                "bathrooms": 1,
+                "tenure": "Leasehold"
+            },
+            "description": "A 3 bedroom flat in Leicester, close to local amenities.",
+            "owners": [
+                {
+                    "contactId": "EC-CON-030027",
+                    "roles": [
+                        "Vendor"
+                    ],
+                    "primary": true,
+                    "name": {
+                        "title": "Ms",
+                        "forename": "Karen",
+                        "surname": "Wright"
+                    },
+                    "organisation": null,
+                    "contact": {
+                        "email": "karen.wright188@example.net",
+                        "phone": null,
+                        "mobile": null
+                    }
+                }
+            ],
+            "audit": {
+                "createdAt": "2022-03-22T11:24:00Z",
+                "modifiedAt": "2022-06-21T16:57:00Z"
+            }
+        },
+        {
+            "propertyId": "EC-PRP-008201",
+            "marketing": {
+                "status": "ToLet",
+                "department": "Lettings",
+                "askingPrice": null,
+                "rent": {
+                    "amount": 363,
+                    "frequency": "Weekly"
+                },
+                "listedOn": "2022-02-07"
+            },
+            "address": {
+                "subBuilding": null,
+                "buildingName": null,
+                "buildingNumber": "20",
+                "thoroughfare": "Westfield Avenue",
+                "dependentLocality": null,
+                "postTown": "Manchester",
+                "county": "Greater Manchester",
+                "postcode": "M27 4ST",
+                "uprn": "900080000000"
+            },
+            "attributes": {
+                "type": "SemiDetached",
+                "bedrooms": 5,
+                "bathrooms": 3,
+                "tenure": "Freehold"
+            },
+            "description": "A 5 bedroom semi-detached house in Manchester, within walking distance of the station.",
+            "owners": [
+                {
+                    "contactId": "EC-CON-031001",
+                    "roles": [
+                        "Landlord"
+                    ],
+                    "primary": true,
+                    "name": {
+                        "title": "Dr",
+                        "forename": "Millie",
+                        "surname": "Green"
+                    },
+                    "organisation": null,
+                    "contact": {
+                        "email": "millie.green440@example.com",
+                        "phone": "01632 960637",
+                        "mobile": "07700 900303"
+                    }
+                }
+            ],
+            "audit": {
+                "createdAt": "2022-01-31T03:41:00Z",
+                "modifiedAt": "2025-10-03T21:14:00Z"
+            }
+        },
+        {
+            "propertyId": "EC-PRP-008202",
+            "marketing": {
+                "status": "Withdrawn",
+                "department": "Sales",
+                "askingPrice": null,
+                "rent": {
+                    "amount": 1225,
+                    "frequency": "Monthly"
+                },
+                "listedOn": "2021-03-03"
+            },
+            "address": {
+                "subBuilding": null,
+                "buildingName": null,
+                "buildingNumber": "108",
+                "thoroughfare": "Cedar Grove",
+                "dependentLocality": "Easton",
+                "postTown": "Leeds",
+                "county": "West Yorkshire",
+                "postcode": "LS3 6KM",
+                "uprn": "900080000001"
+            },
+            "attributes": {
+                "type": "EndTerrace",
+                "bedrooms": 4,
+                "bathrooms": 2,
+                "tenure": "Freehold"
+            },
+            "description": "A 4 bedroom end of terrace house in Leeds, within walking distance of the station.",
+            "owners": [
+                {
+                    "contactId": "EC-CON-031001",
+                    "roles": [
+                        "Landlord"
+                    ],
+                    "primary": true,
+                    "name": {
+                        "title": "Dr",
+                        "forename": "Millie",
+                        "surname": "Green"
+                    },
+                    "organisation": null,
+                    "contact": {
+                        "email": "millie.green440@example.com",
+                        "phone": "01632 960637",
+                        "mobile": "07700 900303"
+                    }
+                }
+            ],
+            "audit": {
+                "createdAt": "2021-02-10T14:36:00Z",
+                "modifiedAt": "2024-01-26T19:53:00Z"
+            }
+        },
+        {
+            "propertyId": "EC-PRP-008203",
+            "marketing": {
+                "status": "ToLet",
+                "department": "Lettings",
+                "askingPrice": null,
+                "rent": {
+                    "amount": 1400,
+                    "frequency": "Monthly"
+                },
+                "listedOn": "2025-04-20"
+            },
+            "address": {
+                "subBuilding": null,
+                "buildingName": null,
+                "buildingNumber": "77",
+                "thoroughfare": "Grange Road",
+                "dependentLocality": null,
+                "postTown": "Leicester",
+                "county": "Leicestershire",
+                "postcode": "LE26 4ML",
+                "uprn": "900080000002"
+            },
+            "attributes": {
+                "type": "SemiDetached",
+                "bedrooms": 3,
+                "bathrooms": 2,
+                "tenure": "Freehold"
+            },
+            "description": "A 3 bedroom semi-detached house in Leicester, close to local amenities.",
+            "owners": [],
+            "audit": {
+                "createdAt": "2025-04-17T15:29:00Z",
+                "modifiedAt": "2025-07-30T13:40:00Z"
+            }
+        },
+        {
+            "propertyId": "EC-PRP-008204",
+            "marketing": {
+                "status": "ForSale",
+                "department": "Sales",
+                "askingPrice": {
+                    "amount": 280000,
+                    "currency": "GBP"
+                },
+                "rent": null,
+                "listedOn": "2022-08-24"
+            },
+            "address": {
+                "subBuilding": null,
+                "buildingName": null,
+                "buildingNumber": "146",
+                "thoroughfare": "Ashgrove Gardens",
+                "dependentLocality": null,
+                "postTown": "Manchester",
+                "county": "Greater Manchester",
+                "postcode": "M20 7WS",
+                "uprn": null
+            },
+            "attributes": {
+                "type": "Cottage",
+                "bedrooms": 3,
+                "bathrooms": 1,
+                "tenure": "Freehold"
+            },
+            "description": "A 3 bedroom cottage in Manchester, with off-street parking.",
+            "owners": [
+                {
+                    "contactId": "EC-CON-031002",
+                    "roles": [
+                        "Vendor"
+                    ],
+                    "primary": true,
+                    "name": {
+                        "title": null,
+                        "forename": "Sofia",
+                        "surname": "Johnson"
+                    },
+                    "organisation": null,
+                    "contact": {
+                        "email": "sofia.johnson417@example.net",
+                        "phone": null,
+                        "mobile": "07700 900607"
+                    }
+                }
+            ],
+            "audit": {
+                "createdAt": "2022-08-06T01:11:00Z",
+                "modifiedAt": "2026-01-07T12:09:00Z"
+            }
+        },
+        {
+            "propertyId": "EC-PRP-008205",
+            "marketing": {
+                "status": "Tenanted",
+                "department": "Lettings",
+                "askingPrice": null,
+                "rent": {
+                    "amount": 2850,
+                    "frequency": "Monthly"
+                },
+                "listedOn": "2023-08-05"
+            },
+            "address": {
+                "subBuilding": null,
+                "buildingName": null,
+                "buildingNumber": "57",
+                "thoroughfare": "Westfield Avenue",
+                "dependentLocality": null,
+                "postTown": "Oxford",
+                "county": "Oxfordshire",
+                "postcode": "OX15 8UI",
+                "uprn": "900080000003"
+            },
+            "attributes": {
+                "type": "Bungalow",
+                "bedrooms": 3,
+                "bathrooms": 2,
+                "tenure": "Freehold"
+            },
+            "description": "A 3 bedroom bungalow in Oxford, close to local amenities.",
+            "owners": [
+                {
+                    "contactId": "EC-CON-031003",
+                    "roles": [
+                        "Landlord"
+                    ],
+                    "primary": true,
+                    "name": {
+                        "title": "Dr",
+                        "forename": "Sebastian",
+                        "surname": "Knight"
+                    },
+                    "organisation": null,
+                    "contact": {
+                        "email": "sebastian.knight328@example.com",
+                        "phone": null,
+                        "mobile": null
+                    }
+                }
+            ],
+            "audit": {
+                "createdAt": "2023-07-16T16:32:00Z",
+                "modifiedAt": "2025-01-26T05:59:00Z"
+            }
+        },
+        {
+            "propertyId": "EC-PRP-008206",
+            "marketing": {
+                "status": "ForSale",
+                "department": "Sales",
+                "askingPrice": {
+                    "amount": 325000,
+                    "currency": "GBP"
+                },
+                "rent": null,
+                "listedOn": "2025-02-25"
+            },
+            "address": {
+                "subBuilding": "Flat 17",
+                "buildingName": "Manor Mansions",
+                "buildingNumber": "119",
+                "thoroughfare": "Mill Place",
+                "dependentLocality": null,
+                "postTown": "Cambridge",
+                "county": null,
+                "postcode": "CB8 7FL",
+                "uprn": "900080000004"
+            },
+            "attributes": {
+                "type": "Flat",
+                "bedrooms": 2,
+                "bathrooms": 2,
+                "tenure": "Leasehold"
+            },
+            "description": "A 2 bedroom flat in Cambridge, within walking distance of the station.",
+            "owners": [
+                {
+                    "contactId": "EC-CON-031004",
+                    "roles": [
+                        "Vendor"
+                    ],
+                    "primary": true,
+                    "name": {
+                        "title": "Dr",
+                        "forename": "Naomi",
+                        "surname": "James"
+                    },
+                    "organisation": null,
+                    "contact": {
+                        "email": "naomi.james934@example.net",
+                        "phone": "01632 960828",
+                        "mobile": "07700 900949"
+                    }
+                },
+                {
+                    "contactId": "EC-CON-031005",
+                    "roles": [
+                        "Vendor"
+                    ],
+                    "primary": false,
+                    "name": {
+                        "title": "Mr",
+                        "forename": "Edward",
+                        "surname": "James"
+                    },
+                    "organisation": null,
+                    "contact": {
+                        "email": null,
+                        "phone": null,
+                        "mobile": "07700 900407"
+                    }
+                }
+            ],
+            "audit": {
+                "createdAt": "2025-02-08T23:35:00Z",
+                "modifiedAt": "2026-04-04T02:32:00Z"
+            }
+        },
+        {
+            "propertyId": "EC-PRP-008207",
+            "marketing": {
+                "status": "ToLet",
+                "department": "Lettings",
+                "askingPrice": null,
+                "rent": {
+                    "amount": 450,
+                    "frequency": "Monthly"
+                },
+                "listedOn": "2021-10-18"
+            },
+            "address": {
+                "subBuilding": "Flat 23",
+                "buildingName": "Westfield House",
+                "buildingNumber": "106",
+                "thoroughfare": "Riverside Gardens",
+                "dependentLocality": null,
+                "postTown": "Durham",
+                "county": "County Durham",
+                "postcode": "DH28 9LM",
+                "uprn": "900080000005"
+            },
+            "attributes": {
+                "type": "Flat",
+                "bedrooms": 2,
+                "bathrooms": 2,
+                "tenure": null
+            },
+            "description": "A 2 bedroom flat in Durham, close to local amenities.",
+            "owners": [
+                {
+                    "contactId": "EC-CON-031006",
+                    "roles": [
+                        "Landlord"
+                    ],
+                    "primary": true,
+                    "name": {
+                        "title": "Mr",
+                        "forename": "Paul",
+                        "surname": "Kennedy"
+                    },
+                    "organisation": null,
+                    "contact": {
+                        "email": "paul.kennedy311@example.org",
+                        "phone": "01632 960522",
+                        "mobile": "07700 900651"
+                    }
+                }
+            ],
+            "audit": {
+                "createdAt": "2021-10-15T00:12:00Z",
+                "modifiedAt": "2026-10-08T15:11:00Z"
+            }
+        },
+        {
+            "propertyId": "EC-PRP-008208",
+            "marketing": {
+                "status": "UnderOffer",
+                "department": "Sales",
+                "askingPrice": {
+                    "amount": 170000,
+                    "currency": "GBP"
+                },
+                "rent": null,
+                "listedOn": "2021-07-24"
+            },
+            "address": {
+                "subBuilding": "Flat 1",
+                "buildingName": "Kings Lodge",
+                "buildingNumber": "29",
+                "thoroughfare": "Albert Gardens",
+                "dependentLocality": null,
+                "postTown": "York",
+                "county": "North Yorkshire",
+                "postcode": "YO9 8NN",
+                "uprn": "900080000006"
+            },
+            "attributes": {
+                "type": "Flat",
+                "bedrooms": 1,
+                "bathrooms": 1,
+                "tenure": "Leasehold"
+            },
+            "description": "A 1 bedroom flat in York, within walking distance of the station.",
+            "owners": [
+                {
+                    "contactId": "EC-CON-031007",
+                    "roles": [
+                        "Vendor"
+                    ],
+                    "primary": true,
+                    "name": {
+                        "title": "Mr",
+                        "forename": "Ian",
+                        "surname": "Hunt"
+                    },
+                    "organisation": null,
+                    "contact": {
+                        "email": "ian.hunt269@example.com",
+                        "phone": null,
+                        "mobile": "07700 900669"
+                    }
+                }
+            ],
+            "audit": {
+                "createdAt": "2021-07-18T06:25:00Z",
+                "modifiedAt": "2023-08-21T00:27:00Z"
+            }
+        },
+        {
+            "propertyId": "EC-PRP-008209",
+            "marketing": {
+                "status": "ForSale",
+                "department": "Sales",
+                "askingPrice": {
+                    "amount": 165000,
+                    "currency": "GBP"
+                },
+                "rent": null,
+                "listedOn": "2022-09-12"
+            },
+            "address": {
+                "subBuilding": "Flat 25",
+                "buildingName": "Rectory Lodge",
+                "buildingNumber": "107",
+                "thoroughfare": "Rectory Way",
+                "dependentLocality": null,
+                "postTown": "Nottingham",
+                "county": "Nottinghamshire",
+                "postcode": "NG25 1HW",
+                "uprn": "900080000007"
+            },
+            "attributes": {
+                "type": "Flat",
+                "bedrooms": 3,
+                "bathrooms": 2,
+                "tenure": "Leasehold"
+            },
+            "description": "A 3 bedroom flat in Nottingham, within walking distance of the station.",
+            "owners": [
+                {
+                    "contactId": "EC-CON-031008",
+                    "roles": [
+                        "Vendor"
+                    ],
+                    "primary": true,
+                    "name": {
+                        "title": "Mr",
+                        "forename": "Logan",
+                        "surname": "Owen"
+                    },
+                    "organisation": null,
+                    "contact": {
+                        "email": "logan.owen386@example.org",
+                        "phone": null,
+                        "mobile": "07700 900512"
+                    }
+                },
+                {
+                    "contactId": "EC-CON-031009",
+                    "roles": [
+                        "Vendor"
+                    ],
+                    "primary": false,
+                    "name": {
+                        "title": "Dr",
+                        "forename": "Tony",
+                        "surname": "Owen"
+                    },
+                    "organisation": null,
+                    "contact": {
+                        "email": null,
+                        "phone": "01632 960691",
+                        "mobile": null
+                    }
+                }
+            ],
+            "audit": {
+                "createdAt": "2022-08-25T07:58:00Z",
+                "modifiedAt": "2024-03-31T20:57:00Z"
+            }
+        },
+        {
+            "propertyId": "EC-PRP-008210",
+            "marketing": {
+                "status": "ForSale",
+                "department": "Sales",
+                "askingPrice": {
+                    "amount": 570000,
+                    "currency": "GBP"
+                },
+                "rent": null,
+                "listedOn": "2026-09-18"
+            },
+            "address": {
+                "subBuilding": null,
+                "buildingName": null,
+                "buildingNumber": "153",
+                "thoroughfare": "Church Drive",
+                "dependentLocality": null,
+                "postTown": "Cambridge",
+                "county": "Cambridgeshire",
+                "postcode": "CB14 8WB",
+                "uprn": "900080000008"
+            },
+            "attributes": {
+                "type": "SemiDetached",
+                "bedrooms": 3,
+                "bathrooms": 1,
+                "tenure": "Freehold"
+            },
+            "description": "A 3 bedroom semi-detached house in Cambridge, recently refurbished throughout.",
+            "owners": [
+                {
+                    "contactId": "EC-CON-031010",
+                    "roles": [
+                        "Vendor"
+                    ],
+                    "primary": true,
+                    "name": {
+                        "title": "Mrs",
+                        "forename": "Beth",
+                        "surname": "Cooper"
+                    },
+                    "organisation": null,
+                    "contact": {
+                        "email": null,
+                        "phone": null,
+                        "mobile": "07700 900006"
+                    }
+                }
+            ],
+            "audit": {
+                "createdAt": "2026-09-04T08:33:00Z",
+                "modifiedAt": "2026-11-22T02:41:00Z"
+            }
+        }
+    ]
+}

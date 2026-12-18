@@ -1,0 +1,1342 @@
+{
+    "@odata.context": "https://realtybase.example/odata/$metadata#Properties",
+    "value": [
+        {
+            "PropertyGuid": "{83F743D6-CC49-5836-B28F-077BF0E83757}",
+            "Department": "L",
+            "StatusCode": 5,
+            "StatusText": "Let agreed",
+            "AddressLines": [
+                "51 Hillside Way"
+            ],
+            "District": "Kingsmead",
+            "Town": "Harrogate",
+            "County": null,
+            "Postcode": "HG20 3UU",
+            "UPRN": "900070200000",
+            "PropertyCategory": "House - End Terrace",
+            "Beds": "2",
+            "Baths": null,
+            "Tenure": null,
+            "AskingPrice": null,
+            "Rent": "1525.00",
+            "RentPeriod": "M",
+            "Narrative": "A 2 bedroom end of terrace house in Harrogate, with a private rear garden.",
+            "DateOnMarket": "01/03/2024",
+            "Created": "12/02/2024 04:56",
+            "LastModified": "11/05/2024 23:15",
+            "Clients": [
+                {
+                    "ClientGuid": "{B13C9482-4F98-5DB8-BA83-9A0352F8963F}",
+                    "FullName": "Keith Lee",
+                    "CompanyName": null,
+                    "Email": "keith.lee945@example.org",
+                    "Telephone": null,
+                    "Mobile": "07700 900517",
+                    "Relationship": "Landlord",
+                    "PrimaryContact": "Y"
+                }
+            ]
+        },
+        {
+            "PropertyGuid": "{FE891730-7A88-5DD5-A130-0C094EACB9BC}",
+            "Department": "S",
+            "StatusCode": 7,
+            "StatusText": "Withdrawn",
+            "AddressLines": [
+                "129 Victoria Crescent"
+            ],
+            "District": null,
+            "Town": "Nottingham",
+            "County": "Nottinghamshire",
+            "Postcode": "NG11 8OQ",
+            "UPRN": "900070200001",
+            "PropertyCategory": "House - Detached",
+            "Beds": "3",
+            "Baths": "2",
+            "Tenure": "F",
+            "AskingPrice": "380000.00",
+            "Rent": null,
+            "RentPeriod": null,
+            "Narrative": "A 3 bedroom detached house in Nottingham, recently refurbished throughout.",
+            "DateOnMarket": "22/12/2023",
+            "Created": "11/12/2023 23:38",
+            "LastModified": "27/11/2024 15:22",
+            "Clients": [
+                {
+                    "ClientGuid": "{B9F21338-053D-59AA-B57D-FF782EABC7A0}",
+                    "FullName": "Mr Dan Bailey",
+                    "CompanyName": null,
+                    "Email": "dan.bailey37@example.net",
+                    "Telephone": null,
+                    "Mobile": "07700 900688",
+                    "Relationship": "Vendor",
+                    "PrimaryContact": "Y"
+                }
+            ]
+        },
+        {
+            "PropertyGuid": "{FD5F9309-FC82-5204-AE7F-34F0B11F119A}",
+            "Department": "S",
+            "StatusCode": 7,
+            "StatusText": "Withdrawn",
+            "AddressLines": [
+                "89 Windsor Road"
+            ],
+            "District": null,
+            "Town": "Chester",
+            "County": "Cheshire",
+            "Postcode": "CH6 7GK",
+            "UPRN": "900070200002",
+            "PropertyCategory": "Bungalow",
+            "Beds": "2",
+            "Baths": null,
+            "Tenure": "F",
+            "AskingPrice": "265000.00",
+            "Rent": null,
+            "RentPeriod": null,
+            "Narrative": "A 2 bedroom bungalow in Chester, with off-street parking.",
+            "DateOnMarket": "03/11/2024",
+            "Created": "30/10/2024 02:42",
+            "LastModified": "02/08/2025 05:47",
+            "Clients": [
+                {
+                    "ClientGuid": "{65DBC0B3-063E-591D-B70C-D4B84052E43D}",
+                    "FullName": "Dr Tara Patel",
+                    "CompanyName": null,
+                    "Email": null,
+                    "Telephone": "01632 960229",
+                    "Mobile": "07700 900627",
+                    "Relationship": "Vendor",
+                    "PrimaryContact": "Y"
+                }
+            ]
+        },
+        {
+            "PropertyGuid": "{4D2B37C2-2A04-5C8A-A96C-198002215432}",
+            "Department": "S",
+            "StatusCode": 7,
+            "StatusText": "Withdrawn",
+            "AddressLines": [
+                "Flat 28, Windsor Lodge",
+                "Ashgrove Grove"
+            ],
+            "District": null,
+            "Town": "Chester",
+            "County": "Cheshire",
+            "Postcode": "CH15 7QZ",
+            "UPRN": "900070200003",
+            "PropertyCategory": "Studio",
+            "Beds": "0",
+            "Baths": "1",
+            "Tenure": "L",
+            "AskingPrice": "105000.00",
+            "Rent": null,
+            "RentPeriod": null,
+            "Narrative": "A studio in Chester, within walking distance of the station.",
+            "DateOnMarket": "15/01/2025",
+            "Created": "02/01/2025 03:52",
+            "LastModified": "20/10/2026 07:17",
+            "Clients": [
+                {
+                    "ClientGuid": "{1F32AE13-8986-5821-9B4F-1C3B63D8DAA2}",
+                    "FullName": "Mrs Jessica Collins",
+                    "CompanyName": null,
+                    "Email": "jessica.collins674@example.com",
+                    "Telephone": null,
+                    "Mobile": "07700 900007",
+                    "Relationship": "Vendor",
+                    "PrimaryContact": "Y"
+                }
+            ]
+        },
+        {
+            "PropertyGuid": "{9B721191-D6C6-5942-AB9F-8383F58C32D8}",
+            "Department": "L",
+            "StatusCode": 6,
+            "StatusText": "Let",
+            "AddressLines": [
+                "144 Cedar Close"
+            ],
+            "District": null,
+            "Town": "Exeter",
+            "County": "Devon",
+            "Postcode": "EX14 7OE",
+            "UPRN": "900070200004",
+            "PropertyCategory": "House - Semi-Detached",
+            "Beds": "3",
+            "Baths": "1",
+            "Tenure": "F",
+            "AskingPrice": null,
+            "Rent": "1475.00",
+            "RentPeriod": "M",
+            "Narrative": "A 3 bedroom semi-detached house in Exeter, with a private rear garden.",
+            "DateOnMarket": "17/11/2026",
+            "Created": "11/11/2026 13:32",
+            "LastModified": "04/12/2026 00:36",
+            "Clients": [
+                {
+                    "ClientGuid": "{C2A9A182-7188-5266-8E03-4B9320EA2B82}",
+                    "FullName": "Miss Victoria Baker",
+                    "CompanyName": null,
+                    "Email": "victoria.baker305@example.net",
+                    "Telephone": "01632 960601",
+                    "Mobile": "07700 900955",
+                    "Relationship": "Landlord",
+                    "PrimaryContact": "Y"
+                }
+            ]
+        },
+        {
+            "PropertyGuid": "{FBE23A23-DA9E-5DCD-87BE-C867FE1A8E80}",
+            "Department": "L",
+            "StatusCode": 5,
+            "StatusText": "Let agreed",
+            "AddressLines": [
+                "Orchard End",
+                "Brook Way"
+            ],
+            "District": null,
+            "Town": "Reading",
+            "County": "Berkshire",
+            "Postcode": "RG3 7TI",
+            "UPRN": "900070200005",
+            "PropertyCategory": "House - Detached",
+            "Beds": "4",
+            "Baths": "3",
+            "Tenure": "F",
+            "AskingPrice": null,
+            "Rent": "3700.00",
+            "RentPeriod": "M",
+            "Narrative": "A 4 bedroom detached house in Reading, with off-street parking.",
+            "DateOnMarket": "08/02/2024",
+            "Created": "03/02/2024 09:38",
+            "LastModified": "15/03/2025 12:15",
+            "Clients": [
+                {
+                    "ClientGuid": "{B13C9482-4F98-5DB8-BA83-9A0352F8963F}",
+                    "FullName": "Keith Lee",
+                    "CompanyName": null,
+                    "Email": "keith.lee945@example.org",
+                    "Telephone": null,
+                    "Mobile": "07700 900517",
+                    "Relationship": "Landlord",
+                    "PrimaryContact": "Y"
+                }
+            ]
+        },
+        {
+            "PropertyGuid": "{985EA250-4588-55BE-B968-DB73CEA99623}",
+            "Department": "S",
+            "StatusCode": 1,
+            "StatusText": "For sale",
+            "AddressLines": [
+                "1 Riverside Place"
+            ],
+            "District": null,
+            "Town": "Leeds",
+            "County": "West Yorkshire",
+            "Postcode": "LS17 3JL",
+            "UPRN": "900070200006",
+            "PropertyCategory": "House - Detached",
+            "Beds": "5",
+            "Baths": "2",
+            "Tenure": "F",
+            "AskingPrice": "565000.00",
+            "Rent": null,
+            "RentPeriod": null,
+            "Narrative": "A 5 bedroom detached house in Leeds, offered with no onward chain.",
+            "DateOnMarket": "29/03/2021",
+            "Created": "17/03/2021 06:25",
+            "LastModified": "20/11/2021 07:04",
+            "Clients": [
+                {
+                    "ClientGuid": "{4475C31C-FF29-54DB-AD1B-C570228BAA3D}",
+                    "FullName": "Mr Brandon Powell",
+                    "CompanyName": null,
+                    "Email": null,
+                    "Telephone": "01632 960525",
+                    "Mobile": null,
+                    "Relationship": "Vendor",
+                    "PrimaryContact": "Y"
+                }
+            ]
+        },
+        {
+            "PropertyGuid": "{EA41991B-7940-5719-B76B-0CFA6147B614}",
+            "Department": "S",
+            "StatusCode": 2,
+            "StatusText": "Under offer",
+            "AddressLines": [
+                "Flat 34, Victoria Heights",
+                "Highfield Close"
+            ],
+            "District": null,
+            "Town": "Exeter",
+            "County": "Devon",
+            "Postcode": "EX15 6QT",
+            "UPRN": "900070200007",
+            "PropertyCategory": "Maisonette",
+            "Beds": "3",
+            "Baths": null,
+            "Tenure": "L",
+            "AskingPrice": "175000.00",
+            "Rent": null,
+            "RentPeriod": null,
+            "Narrative": "A 3 bedroom maisonette in Exeter, with a private rear garden.",
+            "DateOnMarket": "08/02/2021",
+            "Created": "01/02/2021 16:43",
+            "LastModified": "12/01/2024 22:44",
+            "Clients": [
+                {
+                    "ClientGuid": "{16D1E632-DDB6-5261-93A3-FCF49701D960}",
+                    "FullName": "Ms Helena Lee",
+                    "CompanyName": null,
+                    "Email": "helena.lee505@example.net",
+                    "Telephone": null,
+                    "Mobile": "07700 900471",
+                    "Relationship": "Vendor",
+                    "PrimaryContact": "Y"
+                },
+                {
+                    "ClientGuid": "{8CAD9B02-8E74-59FE-BFD9-D1E1494F5BAA}",
+                    "FullName": "Mr Jayden Lee",
+                    "CompanyName": null,
+                    "Email": null,
+                    "Telephone": "01632 960244",
+                    "Mobile": "07700 900368",
+                    "Relationship": "Vendor",
+                    "PrimaryContact": "N"
+                }
+            ]
+        },
+        {
+            "PropertyGuid": "{443491E9-1AA4-5CAA-A52D-42F5771367EA}",
+            "Department": "S",
+            "StatusCode": 1,
+            "StatusText": "For sale",
+            "AddressLines": [
+                "213 Victoria Lane"
+            ],
+            "District": null,
+            "Town": "Cambridge",
+            "County": "Cambridgeshire",
+            "Postcode": "CB28 6JW",
+            "UPRN": "900070200008",
+            "PropertyCategory": "House - Detached",
+            "Beds": "5",
+            "Baths": null,
+            "Tenure": "F",
+            "AskingPrice": "900000.00",
+            "Rent": null,
+            "RentPeriod": null,
+            "Narrative": null,
+            "DateOnMarket": "01/12/2025",
+            "Created": "24/11/2025 07:35",
+            "LastModified": "16/03/2026 12:04",
+            "Clients": [
+                {
+                    "ClientGuid": "{DE990C05-89B5-5012-AD0E-686129166D10}",
+                    "FullName": "Ms Rebecca Martin",
+                    "CompanyName": null,
+                    "Email": null,
+                    "Telephone": null,
+                    "Mobile": "07700 900998",
+                    "Relationship": "Vendor/Landlord",
+                    "PrimaryContact": "Y"
+                },
+                {
+                    "ClientGuid": "{75FC5911-42A5-5B66-ACFA-C6E66B5AB27C}",
+                    "FullName": "Mr Benjamin Martin",
+                    "CompanyName": null,
+                    "Email": "benjamin.martin602@example.org",
+                    "Telephone": "01632 960070",
+                    "Mobile": "07700 900837",
+                    "Relationship": "Vendor/Landlord",
+                    "PrimaryContact": "N"
+                }
+            ]
+        },
+        {
+            "PropertyGuid": "{1CEA1C2D-E8FF-5954-86E0-F4BA67059084}",
+            "Department": "L",
+            "StatusCode": 6,
+            "StatusText": "Let",
+            "AddressLines": [
+                "Orchard End",
+                "Riverside Drive"
+            ],
+            "District": null,
+            "Town": "Sheffield",
+            "County": "South Yorkshire",
+            "Postcode": "S19 3WL",
+            "UPRN": "900070200009",
+            "PropertyCategory": "Bungalow",
+            "Beds": "4",
+            "Baths": "2",
+            "Tenure": "F",
+            "AskingPrice": null,
+            "Rent": "1150.00",
+            "RentPeriod": "M",
+            "Narrative": "A 4 bedroom bungalow in Sheffield, with a private rear garden.",
+            "DateOnMarket": "11/12/2022",
+            "Created": "08/12/2022 14:45",
+            "LastModified": "01/03/2025 03:34",
+            "Clients": [
+                {
+                    "ClientGuid": "{BED878B9-6C38-548D-8FBD-0541A1ECF024}",
+                    "FullName": null,
+                    "CompanyName": "Davies Estates LLP",
+                    "Email": "lettings@davies-1.example.net",
+                    "Telephone": "01632 960864",
+                    "Mobile": null,
+                    "Relationship": "Landlord",
+                    "PrimaryContact": "Y"
+                }
+            ]
+        },
+        {
+            "PropertyGuid": "{2FFF4F01-D0FC-519A-ADDD-3708AB4A0E3A}",
+            "Department": "L",
+            "StatusCode": 7,
+            "StatusText": "Withdrawn",
+            "AddressLines": [
+                "97 Church Lane"
+            ],
+            "District": null,
+            "Town": "Bristol",
+            "County": "Bristol",
+            "Postcode": "BS20 5MS",
+            "UPRN": "900070200010",
+            "PropertyCategory": "House - End Terrace",
+            "Beds": "4",
+            "Baths": "3",
+            "Tenure": "F",
+            "AskingPrice": null,
+            "Rent": "1625.00",
+            "RentPeriod": "M",
+            "Narrative": "A 4 bedroom end of terrace house in Bristol, offered with no onward chain.",
+            "DateOnMarket": "21/09/2023",
+            "Created": "04/09/2023 17:20",
+            "LastModified": "13/02/2025 13:28",
+            "Clients": [
+                {
+                    "ClientGuid": "{BED878B9-6C38-548D-8FBD-0541A1ECF024}",
+                    "FullName": null,
+                    "CompanyName": "Davies Estates LLP",
+                    "Email": "lettings@davies-1.example.net",
+                    "Telephone": "01632 960864",
+                    "Mobile": null,
+                    "Relationship": "Landlord",
+                    "PrimaryContact": "Y"
+                }
+            ]
+        },
+        {
+            "PropertyGuid": "{6BD52256-BD37-50C7-890B-14A7A438C548}",
+            "Department": "S",
+            "StatusCode": 7,
+            "StatusText": "Withdrawn",
+            "AddressLines": [
+                "89 Windsor Road"
+            ],
+            "District": null,
+            "Town": "Chester",
+            "County": "Cheshire",
+            "Postcode": "CH6 7GK",
+            "UPRN": "900070200002",
+            "PropertyCategory": "Bungalow",
+            "Beds": "2",
+            "Baths": "1",
+            "Tenure": "F",
+            "AskingPrice": "290000.00",
+            "Rent": null,
+            "RentPeriod": null,
+            "Narrative": "A 3 bedroom semi-detached house in Chester, within walking distance of the station.",
+            "DateOnMarket": "27/04/2025",
+            "Created": "26/04/2025 03:36",
+            "LastModified": "20/11/2026 10:32",
+            "Clients": [
+                {
+                    "ClientGuid": "{C92068F7-508A-52EB-8750-DD2FC4125C56}",
+                    "FullName": "Sophia Bailey",
+                    "CompanyName": null,
+                    "Email": "sophia.bailey147@example.net",
+                    "Telephone": "01632 960805",
+                    "Mobile": "07700 900936",
+                    "Relationship": "Vendor",
+                    "PrimaryContact": "Y"
+                }
+            ]
+        },
+        {
+            "PropertyGuid": "{EEEA81A6-867C-55C0-AB2E-35757E2806E3}",
+            "Department": "S",
+            "StatusCode": 7,
+            "StatusText": "Withdrawn",
+            "AddressLines": [
+                "219 Albert Avenue"
+            ],
+            "District": null,
+            "Town": "York",
+            "County": "North Yorkshire",
+            "Postcode": "YO16 3EG",
+            "UPRN": "900070200011",
+            "PropertyCategory": "House - Terraced",
+            "Beds": "3",
+            "Baths": "2",
+            "Tenure": "F",
+            "AskingPrice": "300000.00",
+            "Rent": null,
+            "RentPeriod": null,
+            "Narrative": "A 3 bedroom terraced house in York, offered with no onward chain.",
+            "DateOnMarket": "27/11/2025",
+            "Created": "06/11/2025 07:45",
+            "LastModified": "21/04/2026 17:21",
+            "Clients": [
+                {
+                    "ClientGuid": "{DDF7659A-8B71-55BF-9703-0EBD0CD10A01}",
+                    "FullName": "Mr Dean Kelly",
+                    "CompanyName": null,
+                    "Email": "dean.kelly351@example.com",
+                    "Telephone": null,
+                    "Mobile": "07700 900293",
+                    "Relationship": "Vendor",
+                    "PrimaryContact": "Y"
+                }
+            ]
+        },
+        {
+            "PropertyGuid": "{2D9DBCBD-71E6-53AB-8711-D166A6A61E57}",
+            "Department": "S",
+            "StatusCode": 7,
+            "StatusText": "Withdrawn",
+            "AddressLines": [
+                "Flat 21, Highfield Heights",
+                "156 Belmont Street"
+            ],
+            "District": null,
+            "Town": "Oxford",
+            "County": "Oxfordshire",
+            "Postcode": "OX12 8US",
+            "UPRN": "900070200012",
+            "PropertyCategory": "Flat",
+            "Beds": "2",
+            "Baths": "1",
+            "Tenure": "L",
+            "AskingPrice": "270000.00",
+            "Rent": null,
+            "RentPeriod": null,
+            "Narrative": "A 2 bedroom flat in Oxford, offered with no onward chain.",
+            "DateOnMarket": "10/03/2026",
+            "Created": "08/03/2026 16:24",
+            "LastModified": "25/04/2026 16:47",
+            "Clients": [
+                {
+                    "ClientGuid": "{47E7ACC8-A0DD-5B4B-BCEB-CB379E3FC8B5}",
+                    "FullName": "Miss Rosie Thompson",
+                    "CompanyName": null,
+                    "Email": "rosie.thompson977@example.org",
+                    "Telephone": null,
+                    "Mobile": "07700 900034",
+                    "Relationship": "Vendor",
+                    "PrimaryContact": "Y"
+                }
+            ]
+        },
+        {
+            "PropertyGuid": "{A6CEC371-8603-5A8F-8C2B-9814EE4D4071}",
+            "Department": "L",
+            "StatusCode": 5,
+            "StatusText": "Let agreed",
+            "AddressLines": [
+                "161 Lime Drive"
+            ],
+            "District": null,
+            "Town": "Canterbury",
+            "County": "Kent",
+            "Postcode": "CT8 9BJ",
+            "UPRN": "900070200013",
+            "PropertyCategory": "House - Semi-Detached",
+            "Beds": "2",
+            "Baths": "2",
+            "Tenure": null,
+            "AskingPrice": null,
+            "Rent": "1550.00",
+            "RentPeriod": "M",
+            "Narrative": "A 2 bedroom semi-detached house in Canterbury, within walking distance of the station.",
+            "DateOnMarket": "02/06/2022",
+            "Created": "28/05/2022 09:13",
+            "LastModified": "31/07/2026 19:41",
+            "Clients": [
+                {
+                    "ClientGuid": "{6072D4D6-128D-5C10-B030-4525F6FDF5A6}",
+                    "FullName": "Mrs Samantha Mitchell",
+                    "CompanyName": null,
+                    "Email": "samantha.mitchell492@example.org",
+                    "Telephone": "01632 960326",
+                    "Mobile": "07700 900662",
+                    "Relationship": "Landlord",
+                    "PrimaryContact": "Y"
+                }
+            ]
+        },
+        {
+            "PropertyGuid": "{719C092E-AA64-5145-80C0-735AE5C3C7E4}",
+            "Department": "S",
+            "StatusCode": 2,
+            "StatusText": "Under offer",
+            "AddressLines": [
+                "Flat 28, Belmont Heights",
+                "56 Ashgrove Road"
+            ],
+            "District": null,
+            "Town": "York",
+            "County": "North Yorkshire",
+            "Postcode": "YO19 2CQ",
+            "UPRN": null,
+            "PropertyCategory": "Flat",
+            "Beds": "1",
+            "Baths": "1",
+            "Tenure": "S",
+            "AskingPrice": "165000.00",
+            "Rent": null,
+            "RentPeriod": null,
+            "Narrative": null,
+            "DateOnMarket": "02/12/2023",
+            "Created": "24/11/2023 10:42",
+            "LastModified": "25/02/2025 15:23",
+            "Clients": [
+                {
+                    "ClientGuid": "{F67500FE-0440-5B5E-B1C1-5E2273415769}",
+                    "FullName": "Miss Shannon Carter",
+                    "CompanyName": null,
+                    "Email": "shannon.carter488@example.org",
+                    "Telephone": "01632 960801",
+                    "Mobile": "07700 900512",
+                    "Relationship": "Vendor",
+                    "PrimaryContact": "Y"
+                }
+            ]
+        },
+        {
+            "PropertyGuid": "{9D726A1B-812A-587B-90DF-A434E3ED61B5}",
+            "Department": "L",
+            "StatusCode": 6,
+            "StatusText": "Let",
+            "AddressLines": [
+                "200 Orchard Way"
+            ],
+            "District": null,
+            "Town": "Cambridge",
+            "County": "Cambridgeshire",
+            "Postcode": "CB12 8ZR",
+            "UPRN": "900070200014",
+            "PropertyCategory": "House - Semi-Detached",
+            "Beds": "2",
+            "Baths": "2",
+            "Tenure": null,
+            "AskingPrice": null,
+            "Rent": "2425.00",
+            "RentPeriod": "M",
+            "Narrative": "A 2 bedroom semi-detached house in Cambridge, offered with no onward chain.",
+            "DateOnMarket": "24/11/2022",
+            "Created": "22/11/2022 20:37",
+            "LastModified": "14/12/2024 10:34",
+            "Clients": []
+        },
+        {
+            "PropertyGuid": "{A5A67452-089F-53DC-BCBA-4E676FC77E10}",
+            "Department": "L",
+            "StatusCode": 6,
+            "StatusText": "Let",
+            "AddressLines": [
+                "Flat 26, Manor Court",
+                "Brook Place"
+            ],
+            "District": null,
+            "Town": "Chester",
+            "County": "Cheshire",
+            "Postcode": "CH1 9MB",
+            "UPRN": "900070200015",
+            "PropertyCategory": "Studio",
+            "Beds": "0",
+            "Baths": "1",
+            "Tenure": null,
+            "AskingPrice": null,
+            "Rent": "625.00",
+            "RentPeriod": "M",
+            "Narrative": "A studio in Chester, with a private rear garden.",
+            "DateOnMarket": "07/11/2024",
+            "Created": "17/10/2024 11:53",
+            "LastModified": "22/12/2024 03:23",
+            "Clients": [
+                {
+                    "ClientGuid": "{C2A9A182-7188-5266-8E03-4B9320EA2B82}",
+                    "FullName": "Miss Victoria Baker",
+                    "CompanyName": null,
+                    "Email": "victoria.baker305@example.net",
+                    "Telephone": "01632 960601",
+                    "Mobile": "07700 900955",
+                    "Relationship": "Landlord",
+                    "PrimaryContact": "Y"
+                }
+            ]
+        },
+        {
+            "PropertyGuid": "{737199AC-3A27-5B4D-B25F-0C3F48F0B447}",
+            "Department": "L",
+            "StatusCode": 5,
+            "StatusText": "Let agreed",
+            "AddressLines": [
+                "Flat 16, Westfield Point",
+                "Hawthorn Street"
+            ],
+            "District": null,
+            "Town": "Norwich",
+            "County": "Norfolk",
+            "Postcode": "NR24 4QG",
+            "UPRN": "900070200016",
+            "PropertyCategory": "Maisonette",
+            "Beds": "2",
+            "Baths": "2",
+            "Tenure": "S",
+            "AskingPrice": null,
+            "Rent": "675.00",
+            "RentPeriod": "M",
+            "Narrative": "A 2 bedroom maisonette in Norwich, offered with no onward chain.",
+            "DateOnMarket": "18/01/2025",
+            "Created": "01/01/2025 13:13",
+            "LastModified": "08/05/2025 17:21",
+            "Clients": [
+                {
+                    "ClientGuid": "{B13C9482-4F98-5DB8-BA83-9A0352F8963F}",
+                    "FullName": "Keith Lee",
+                    "CompanyName": null,
+                    "Email": "keith.lee945@example.org",
+                    "Telephone": null,
+                    "Mobile": "07700 900517",
+                    "Relationship": "Landlord",
+                    "PrimaryContact": "Y"
+                }
+            ]
+        },
+        {
+            "PropertyGuid": "{91775BE3-4814-5676-B0D9-705D0EE67110}",
+            "Department": "S",
+            "StatusCode": 7,
+            "StatusText": "Withdrawn",
+            "AddressLines": [
+                "92 Victoria Gardens"
+            ],
+            "District": null,
+            "Town": "Leicester",
+            "County": "Leicestershire",
+            "Postcode": "LE24 9DI",
+            "UPRN": null,
+            "PropertyCategory": "House - Semi-Detached",
+            "Beds": "2",
+            "Baths": "2",
+            "Tenure": "F",
+            "AskingPrice": "215000.00",
+            "Rent": null,
+            "RentPeriod": null,
+            "Narrative": "A 2 bedroom semi-detached house in Leicester, offered with no onward chain.",
+            "DateOnMarket": "04/11/2025",
+            "Created": "23/10/2025 15:54",
+            "LastModified": "11/02/2026 02:36",
+            "Clients": [
+                {
+                    "ClientGuid": "{56659ECF-C45F-5CBC-B8C5-1273FD71E04D}",
+                    "FullName": "Andrew Rose",
+                    "CompanyName": null,
+                    "Email": null,
+                    "Telephone": "01632 960036",
+                    "Mobile": "07700 900761",
+                    "Relationship": "Vendor",
+                    "PrimaryContact": "Y"
+                },
+                {
+                    "ClientGuid": "{63869FDB-CC38-5058-B167-509D63D23465}",
+                    "FullName": "Mr Gordon Rose",
+                    "CompanyName": null,
+                    "Email": "gordon.rose869@example.org",
+                    "Telephone": "01632 960435",
+                    "Mobile": null,
+                    "Relationship": "Vendor",
+                    "PrimaryContact": "N"
+                }
+            ]
+        },
+        {
+            "PropertyGuid": "{F0231F09-3607-593C-B429-7A0C6CA6490C}",
+            "Department": "S",
+            "StatusCode": 3,
+            "StatusText": "Sold STC",
+            "AddressLines": [
+                "Flat 7, Chestnut Lodge",
+                "Hillside Close"
+            ],
+            "District": null,
+            "Town": "Canterbury",
+            "County": "Kent",
+            "Postcode": "CT3 5PJ",
+            "UPRN": "900070200017",
+            "PropertyCategory": "Maisonette",
+            "Beds": "3",
+            "Baths": "1",
+            "Tenure": "L",
+            "AskingPrice": "250000.00",
+            "Rent": null,
+            "RentPeriod": null,
+            "Narrative": "A 3 bedroom maisonette in Canterbury, recently refurbished throughout.",
+            "DateOnMarket": "14/03/2026",
+            "Created": "05/03/2026 02:27",
+            "LastModified": "29/05/2026 15:23",
+            "Clients": [
+                {
+                    "ClientGuid": "{B59755BD-44A8-57E8-B2F7-5C72FC5830E7}",
+                    "FullName": "Mr Steve Edwards",
+                    "CompanyName": null,
+                    "Email": "steve.edwards938@example.org",
+                    "Telephone": "01632 960536",
+                    "Mobile": "07700 900466",
+                    "Relationship": "Vendor/Landlord",
+                    "PrimaryContact": "Y"
+                }
+            ]
+        },
+        {
+            "PropertyGuid": "{B51E2F0F-BF4F-5258-A6C0-9B29165A4B53}",
+            "Department": "L",
+            "StatusCode": 7,
+            "StatusText": "Withdrawn",
+            "AddressLines": [
+                "Flat 38, Springfield House",
+                "21 Elm Drive"
+            ],
+            "District": "Southfields",
+            "Town": "Norwich",
+            "County": "Norfolk",
+            "Postcode": "NR22 3HX",
+            "UPRN": "900070200018",
+            "PropertyCategory": "Flat",
+            "Beds": "1",
+            "Baths": "1",
+            "Tenure": "L",
+            "AskingPrice": null,
+            "Rent": "750.00",
+            "RentPeriod": "M",
+            "Narrative": "A 1 bedroom flat in Norwich, within walking distance of the station.",
+            "DateOnMarket": "29/11/2024",
+            "Created": "24/11/2024 14:27",
+            "LastModified": "19/02/2025 17:06",
+            "Clients": [
+                {
+                    "ClientGuid": "{B13C9482-4F98-5DB8-BA83-9A0352F8963F}",
+                    "FullName": "Keith Lee",
+                    "CompanyName": null,
+                    "Email": "keith.lee945@example.org",
+                    "Telephone": null,
+                    "Mobile": "07700 900517",
+                    "Relationship": "Landlord",
+                    "PrimaryContact": "Y"
+                }
+            ]
+        },
+        {
+            "PropertyGuid": "{0AAEDE2C-1D16-59F6-A73B-43471546E1DC}",
+            "Department": "L",
+            "StatusCode": 5,
+            "StatusText": "Let agreed",
+            "AddressLines": [
+                "142 Station Close"
+            ],
+            "District": null,
+            "Town": "Canterbury",
+            "County": "Kent",
+            "Postcode": "CT21 7UW",
+            "UPRN": "900070200019",
+            "PropertyCategory": "Cottage",
+            "Beds": "2",
+            "Baths": "1",
+            "Tenure": "F",
+            "AskingPrice": null,
+            "Rent": "1700.00",
+            "RentPeriod": "M",
+            "Narrative": "A 2 bedroom cottage in Canterbury, close to local amenities.",
+            "DateOnMarket": "05/08/2023",
+            "Created": "24/07/2023 01:45",
+            "LastModified": "12/08/2024 19:11",
+            "Clients": [
+                {
+                    "ClientGuid": "{B13C9482-4F98-5DB8-BA83-9A0352F8963F}",
+                    "FullName": "Keith Lee",
+                    "CompanyName": null,
+                    "Email": "keith.lee945@example.org",
+                    "Telephone": null,
+                    "Mobile": "07700 900517",
+                    "Relationship": "Landlord",
+                    "PrimaryContact": "Y"
+                }
+            ]
+        },
+        {
+            "PropertyGuid": "{057D47B2-90FD-5ADF-B911-B7B37E9FDEF8}",
+            "Department": "S",
+            "StatusCode": 2,
+            "StatusText": "Under offer",
+            "AddressLines": [
+                "184 Elm Way"
+            ],
+            "District": null,
+            "Town": "Oxford",
+            "County": "Oxfordshire",
+            "Postcode": "OX18 3AE",
+            "UPRN": "900070200020",
+            "PropertyCategory": "House - Semi-Detached",
+            "Beds": "2",
+            "Baths": "1",
+            "Tenure": "F",
+            "AskingPrice": "545000.00",
+            "Rent": null,
+            "RentPeriod": null,
+            "Narrative": "A 2 bedroom semi-detached house in Oxford, offered with no onward chain.",
+            "DateOnMarket": "27/03/2025",
+            "Created": "25/03/2025 05:06",
+            "LastModified": "21/10/2025 09:51",
+            "Clients": [
+                {
+                    "ClientGuid": "{34A34C49-D257-5974-BC08-086E304A91CE}",
+                    "FullName": "Ms Ashley Kelly",
+                    "CompanyName": null,
+                    "Email": "ashley.kelly548@example.net",
+                    "Telephone": null,
+                    "Mobile": null,
+                    "Relationship": "Vendor",
+                    "PrimaryContact": "Y"
+                }
+            ]
+        },
+        {
+            "PropertyGuid": "{788F5E91-BCFE-5783-BBB6-761C4B623B95}",
+            "Department": "S",
+            "StatusCode": 1,
+            "StatusText": "For sale",
+            "AddressLines": [
+                "Flat 28, Orchard House",
+                "113 Elm Avenue"
+            ],
+            "District": null,
+            "Town": "Oxford",
+            "County": "Oxfordshire",
+            "Postcode": "OX9 4WR",
+            "UPRN": "900070200021",
+            "PropertyCategory": "Flat",
+            "Beds": "3",
+            "Baths": "2",
+            "Tenure": "L",
+            "AskingPrice": "345000.00",
+            "Rent": null,
+            "RentPeriod": null,
+            "Narrative": "A 3 bedroom flat in Oxford, offered with no onward chain.",
+            "DateOnMarket": "29/10/2021",
+            "Created": "21/10/2021 10:17",
+            "LastModified": "10/06/2023 22:48",
+            "Clients": [
+                {
+                    "ClientGuid": "{9F56E70B-153E-5674-BD1D-3445B749D232}",
+                    "FullName": "Dr Benjamin Cox",
+                    "CompanyName": null,
+                    "Email": "benjamin.cox195@example.com",
+                    "Telephone": "01632 960018",
+                    "Mobile": null,
+                    "Relationship": "Vendor",
+                    "PrimaryContact": "Y"
+                }
+            ]
+        },
+        {
+            "PropertyGuid": "{9385C1FA-BC76-5D53-BB15-F634BB37C048}",
+            "Department": "L",
+            "StatusCode": 5,
+            "StatusText": "Let agreed",
+            "AddressLines": [
+                "110 Meadow Lane"
+            ],
+            "District": null,
+            "Town": "Leeds",
+            "County": "West Yorkshire",
+            "Postcode": "LS28 4UI",
+            "UPRN": null,
+            "PropertyCategory": "House - Detached",
+            "Beds": "3",
+            "Baths": "2",
+            "Tenure": null,
+            "AskingPrice": null,
+            "Rent": "531.00",
+            "RentPeriod": "W",
+            "Narrative": null,
+            "DateOnMarket": "13/09/2021",
+            "Created": "25/08/2021 09:54",
+            "LastModified": "01/10/2021 23:08",
+            "Clients": [
+                {
+                    "ClientGuid": "{5AD4A642-7AB6-5AD0-ACC6-375F7F0D3198}",
+                    "FullName": "Mr Logan Cook",
+                    "CompanyName": null,
+                    "Email": "logan.cook519@example.org",
+                    "Telephone": "01632 960857",
+                    "Mobile": "07700 900295",
+                    "Relationship": "Landlord",
+                    "PrimaryContact": "Y"
+                }
+            ]
+        },
+        {
+            "PropertyGuid": "{B7FF9CD5-77EE-57E8-B841-60CFF658C1FF}",
+            "Department": "S",
+            "StatusCode": 1,
+            "StatusText": "For sale",
+            "AddressLines": [
+                "Flat 30, Elm Heights",
+                "Orchard Terrace"
+            ],
+            "District": "Abbeyfield",
+            "Town": "Reading",
+            "County": "Berkshire",
+            "Postcode": "RG11 5CW",
+            "UPRN": "900080200000",
+            "PropertyCategory": "Flat",
+            "Beds": "1",
+            "Baths": null,
+            "Tenure": "L",
+            "AskingPrice": "205000.00",
+            "Rent": null,
+            "RentPeriod": null,
+            "Narrative": "A 1 bedroom flat in Reading, recently refurbished throughout.",
+            "DateOnMarket": "19/05/2021",
+            "Created": "15/05/2021 19:40",
+            "LastModified": "24/10/2026 21:28",
+            "Clients": [
+                {
+                    "ClientGuid": "{75650CA6-7223-55C6-AC46-837D41D12B66}",
+                    "FullName": "Mrs Mary Gray",
+                    "CompanyName": null,
+                    "Email": null,
+                    "Telephone": "01632 960056",
+                    "Mobile": "07700 900227",
+                    "Relationship": "Vendor",
+                    "PrimaryContact": "Y"
+                }
+            ]
+        },
+        {
+            "PropertyGuid": "{99BF44CC-FD08-5FEC-B5D0-F7F4E227BF04}",
+            "Department": "S",
+            "StatusCode": 4,
+            "StatusText": "Sold",
+            "AddressLines": [
+                "34 Springfield Grove"
+            ],
+            "District": null,
+            "Town": "Nottingham",
+            "County": "Nottinghamshire",
+            "Postcode": "NG9 2PH",
+            "UPRN": "900080200001",
+            "PropertyCategory": "Bungalow",
+            "Beds": "2",
+            "Baths": "1",
+            "Tenure": "F",
+            "AskingPrice": "270000.00",
+            "Rent": null,
+            "RentPeriod": null,
+            "Narrative": null,
+            "DateOnMarket": "15/10/2022",
+            "Created": "06/10/2022 19:02",
+            "LastModified": "03/03/2025 00:30",
+            "Clients": [
+                {
+                    "ClientGuid": "{822F549B-1593-5C08-B3FA-E80124B20FD7}",
+                    "FullName": "Mrs Sienna Clark",
+                    "CompanyName": null,
+                    "Email": null,
+                    "Telephone": "01632 960842",
+                    "Mobile": "07700 900471",
+                    "Relationship": "Vendor",
+                    "PrimaryContact": "Y"
+                },
+                {
+                    "ClientGuid": "{472DB100-A0FD-52A5-8EF1-896CAF17592E}",
+                    "FullName": "Liam Clark",
+                    "CompanyName": null,
+                    "Email": "liam.clark276@example.net",
+                    "Telephone": null,
+                    "Mobile": "07700 900340",
+                    "Relationship": "Vendor",
+                    "PrimaryContact": "N"
+                }
+            ]
+        },
+        {
+            "PropertyGuid": "{E02DDD0B-60A7-5DDC-8A09-11340124EEDB}",
+            "Department": "L",
+            "StatusCode": 6,
+            "StatusText": "Let",
+            "AddressLines": [
+                "153 Queens Gardens"
+            ],
+            "District": null,
+            "Town": "Cambridge",
+            "County": "Cambridgeshire",
+            "Postcode": "CB21 2PC",
+            "UPRN": "900080200002",
+            "PropertyCategory": "Cottage",
+            "Beds": "4",
+            "Baths": "3",
+            "Tenure": "F",
+            "AskingPrice": null,
+            "Rent": "3075.00",
+            "RentPeriod": "M",
+            "Narrative": "A 4 bedroom cottage in Cambridge, close to local amenities.",
+            "DateOnMarket": "23/06/2022",
+            "Created": "13/06/2022 14:57",
+            "LastModified": "14/07/2026 19:48",
+            "Clients": [
+                {
+                    "ClientGuid": "{5AD4A642-7AB6-5AD0-ACC6-375F7F0D3198}",
+                    "FullName": "Mr Logan Cook",
+                    "CompanyName": null,
+                    "Email": "logan.cook519@example.org",
+                    "Telephone": "01632 960857",
+                    "Mobile": "07700 900295",
+                    "Relationship": "Landlord",
+                    "PrimaryContact": "Y"
+                }
+            ]
+        },
+        {
+            "PropertyGuid": "{84E4FD87-FCBB-548C-AF37-2069E115F17A}",
+            "Department": "S",
+            "StatusCode": 3,
+            "StatusText": "Sold STC",
+            "AddressLines": [
+                "131 Belmont Avenue"
+            ],
+            "District": null,
+            "Town": "Reading",
+            "County": "Berkshire",
+            "Postcode": "RG9 3NV",
+            "UPRN": "900080200003",
+            "PropertyCategory": "House - Semi-Detached",
+            "Beds": "2",
+            "Baths": "1",
+            "Tenure": "F",
+            "AskingPrice": "335000.00",
+            "Rent": null,
+            "RentPeriod": null,
+            "Narrative": "A 2 bedroom semi-detached house in Reading, with a private rear garden.",
+            "DateOnMarket": "06/06/2026",
+            "Created": "02/06/2026 21:08",
+            "LastModified": "18/08/2026 02:42",
+            "Clients": [
+                {
+                    "ClientGuid": "{D731ABF1-E38D-5E94-8327-DED10CA1EFA9}",
+                    "FullName": null,
+                    "CompanyName": "White Homes Ltd",
+                    "Email": "lettings@white-20.example.net",
+                    "Telephone": "01632 960790",
+                    "Mobile": null,
+                    "Relationship": "Vendor",
+                    "PrimaryContact": "Y"
+                }
+            ]
+        },
+        {
+            "PropertyGuid": "{65DF4CAA-ECDB-53E9-9918-093D79986F61}",
+            "Department": "L",
+            "StatusCode": 5,
+            "StatusText": "Let agreed",
+            "AddressLines": [
+                "Flat 34, Grange Apartments",
+                "129 Victoria Grove"
+            ],
+            "District": null,
+            "Town": "Exeter",
+            "County": "Devon",
+            "Postcode": "EX1 7DB",
+            "UPRN": "900080200004",
+            "PropertyCategory": "Flat",
+            "Beds": "2",
+            "Baths": "1",
+            "Tenure": null,
+            "AskingPrice": null,
+            "Rent": "900.00",
+            "RentPeriod": "M",
+            "Narrative": "A 2 bedroom flat in Exeter, with a private rear garden.",
+            "DateOnMarket": "23/10/2025",
+            "Created": "23/10/2025 19:17",
+            "LastModified": "15/03/2026 20:24",
+            "Clients": [
+                {
+                    "ClientGuid": "{92DF65E0-69C9-501E-99AB-E9FCF6A467C4}",
+                    "FullName": "Karen Palmer",
+                    "CompanyName": null,
+                    "Email": null,
+                    "Telephone": null,
+                    "Mobile": "07700 900272",
+                    "Relationship": "Landlord",
+                    "PrimaryContact": "Y"
+                },
+                {
+                    "ClientGuid": "{833DEAEA-A2D5-55C3-BC24-016D11FFA418}",
+                    "FullName": "Mrs Tiffany Palmer",
+                    "CompanyName": null,
+                    "Email": "tiffany.palmer369@example.com",
+                    "Telephone": "01632 960860",
+                    "Mobile": null,
+                    "Relationship": "Landlord",
+                    "PrimaryContact": "N"
+                }
+            ]
+        },
+        {
+            "PropertyGuid": "{EBEA8F87-B06C-593E-A284-0D8ACD3A6840}",
+            "Department": "S",
+            "StatusCode": 3,
+            "StatusText": "Sold STC",
+            "AddressLines": [
+                "52 Rectory Gardens"
+            ],
+            "District": null,
+            "Town": "York",
+            "County": "North Yorkshire",
+            "Postcode": "YO24 8HB",
+            "UPRN": "900080200005",
+            "PropertyCategory": "House - Detached",
+            "Beds": "5",
+            "Baths": "3",
+            "Tenure": "F",
+            "AskingPrice": "750000.00",
+            "Rent": null,
+            "RentPeriod": null,
+            "Narrative": "A 5 bedroom detached house in York, with off-street parking.",
+            "DateOnMarket": "30/06/2026",
+            "Created": "21/06/2026 12:22",
+            "LastModified": "10/09/2026 23:38",
+            "Clients": [
+                {
+                    "ClientGuid": "{3FDC94A4-1DF9-574C-A35F-2C68F9322972}",
+                    "FullName": "Mrs Alexandra Kelly",
+                    "CompanyName": null,
+                    "Email": "alexandra.kelly876@example.org",
+                    "Telephone": null,
+                    "Mobile": "07700 900727",
+                    "Relationship": "Vendor",
+                    "PrimaryContact": "Y"
+                }
+            ]
+        },
+        {
+            "PropertyGuid": "{46E47799-4DEE-5C9C-8C4A-624A4F4EE25A}",
+            "Department": "S",
+            "StatusCode": 2,
+            "StatusText": "Under offer",
+            "AddressLines": [
+                "Flat 16, Riverside Apartments",
+                "22 Kings Close"
+            ],
+            "District": null,
+            "Town": "Exeter",
+            "County": "Devon",
+            "Postcode": "EX6 6OA",
+            "UPRN": "900080200006",
+            "PropertyCategory": "Flat",
+            "Beds": "3",
+            "Baths": "2",
+            "Tenure": "L",
+            "AskingPrice": "200000.00",
+            "Rent": null,
+            "RentPeriod": null,
+            "Narrative": "A 3 bedroom flat in Exeter, within walking distance of the station.",
+            "DateOnMarket": "28/10/2022",
+            "Created": "19/10/2022 12:33",
+            "LastModified": "04/11/2023 10:54",
+            "Clients": [
+                {
+                    "ClientGuid": "{5AD4A642-7AB6-5AD0-ACC6-375F7F0D3198}",
+                    "FullName": "Mr Logan Cook",
+                    "CompanyName": null,
+                    "Email": "logan.cook519@example.org",
+                    "Telephone": "01632 960857",
+                    "Mobile": "07700 900295",
+                    "Relationship": "Vendor",
+                    "PrimaryContact": "Y"
+                }
+            ]
+        },
+        {
+            "PropertyGuid": "{2865FD5C-0C9C-54B2-BE71-B9EB78B24CF0}",
+            "Department": "S",
+            "StatusCode": 1,
+            "StatusText": "For sale",
+            "AddressLines": [
+                "194 Rectory Grove"
+            ],
+            "District": "Westbury",
+            "Town": "Brighton",
+            "County": "East Sussex",
+            "Postcode": "BN17 1KD",
+            "UPRN": null,
+            "PropertyCategory": "Cottage",
+            "Beds": "4",
+            "Baths": "2",
+            "Tenure": "F",
+            "AskingPrice": "630000.00",
+            "Rent": null,
+            "RentPeriod": null,
+            "Narrative": "A 4 bedroom cottage in Brighton, with a private rear garden.",
+            "DateOnMarket": "12/09/2022",
+            "Created": "02/09/2022 20:51",
+            "LastModified": "15/03/2025 23:50",
+            "Clients": []
+        },
+        {
+            "PropertyGuid": "{E5618921-2F98-5098-841F-6775F238D8B8}",
+            "Department": "S",
+            "StatusCode": 3,
+            "StatusText": "Sold STC",
+            "AddressLines": [
+                "92 Kings Place"
+            ],
+            "District": null,
+            "Town": "Lincoln",
+            "County": "Lincolnshire",
+            "Postcode": "LN23 9OX",
+            "UPRN": "900080200007",
+            "PropertyCategory": "House - End Terrace",
+            "Beds": "4",
+            "Baths": "3",
+            "Tenure": "F",
+            "AskingPrice": "240000.00",
+            "Rent": null,
+            "RentPeriod": null,
+            "Narrative": "A 4 bedroom end of terrace house in Lincoln, within walking distance of the station.",
+            "DateOnMarket": "08/08/2022",
+            "Created": "28/07/2022 07:51",
+            "LastModified": "31/03/2025 10:01",
+            "Clients": [
+                {
+                    "ClientGuid": "{499D536D-D077-59FE-87ED-E98B86D3BCD5}",
+                    "FullName": "Dr Owen Simpson",
+                    "CompanyName": null,
+                    "Email": "owen.simpson203@example.net",
+                    "Telephone": null,
+                    "Mobile": "07700 900613",
+                    "Relationship": "Vendor",
+                    "PrimaryContact": "Y"
+                }
+            ]
+        }
+    ]
+}

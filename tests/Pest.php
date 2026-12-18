@@ -26,22 +26,60 @@ pest()->extend(Tests\TestCase::class)
 |
 */
 
-expect()->extend('toBeOne', function () {
-    return $this->toBe(1);
-});
-
 /*
 |--------------------------------------------------------------------------
-| Functions
+| Helpers
 |--------------------------------------------------------------------------
-|
-| While Pest is very powerful out-of-the-box, you may have some testing code specific to your
-| project that you don't want to repeat in every file. Here you can also expose helpers as
-| global functions to help you to reduce the number of lines of code in your test files.
-|
 */
 
-function something()
+use App\Enums\UserRole;
+use App\Models\Company;
+use App\Models\User;
+use Illuminate\Contracts\Http\Kernel as HttpKernel;
+use Illuminate\Http\Client\Request as ClientRequest;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Http;
+
+/** A member (or admin) of the given company, or of a new one. */
+function companyUser(?Company $company = null, UserRole $role = UserRole::Member): User
 {
-    // ..
+    return User::factory()->create([
+        'company_id' => ($company ?? Company::factory()->create())->id,
+        'role' => $role,
+    ]);
+}
+
+function companyAdmin(?Company $company = null): User
+{
+    return companyUser($company, UserRole::Admin);
+}
+
+function platformAdmin(): User
+{
+    return User::factory()->platformAdmin()->create();
+}
+
+/** Path of a bundled synthetic sample file. */
+function sampleFile(string $file): string
+{
+    return base_path('database/sample-data/'.$file);
+}
+
+/**
+ * Route outgoing CRM HTTP calls to the built-in simulator in-process, so API
+ * imports and connection tests exercise the real adapters end to end.
+ */
+function routeCrmCallsToSimulator(): void
+{
+    Http::fake(function (ClientRequest $request) {
+        $server = [];
+
+        foreach ($request->headers() as $name => $values) {
+            $server['HTTP_'.strtoupper(str_replace('-', '_', $name))] = implode(', ', $values);
+        }
+
+        $response = app(HttpKernel::class)->handle(Request::create($request->url(), $request->method(), [], [], [], $server));
+
+        return Http::response($response->getContent(), $response->getStatusCode(), $response->headers->all());
+    });
 }

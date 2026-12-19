@@ -63,7 +63,9 @@ export class Database {
     }
 
     get<T = Row>(sql: string, params: Value[] = []): T | undefined {
-        return this.statement(sql).get(...params.map(bind)) as T | undefined;
+        // StatementSync.get() on early Node 22 releases returns a row of NULLs when nothing
+        // matches, so the first row is read from all() instead.
+        return this.statement(sql).all(...params.map(bind))[0] as T | undefined;
     }
 
     value<T = unknown>(sql: string, params: Value[] = []): T | undefined {

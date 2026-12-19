@@ -1,3 +1,4 @@
+import { randomBytes } from 'node:crypto';
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
@@ -12,7 +13,8 @@ export default defineConfig({
         testTimeout: 30_000,
         env: {
             NODE_ENV: 'test',
-            APP_KEY: 'base64:dGVzdC1rZXktdGVzdC1rZXktdGVzdC1rZXktdGVzdA==',
+            // A throwaway encryption key for each run; no key is stored in the repository.
+            APP_KEY: `base64:${randomBytes(32).toString('base64')}`,
             QUEUE_CONNECTION: 'sync',
             DB_DATABASE: ':memory:',
             CRM_SIMULATOR_RECORDS: '60',

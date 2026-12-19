@@ -3,7 +3,7 @@
 The API exposes the same data as the web interface: companies, properties, addresses, owners (with
 vendor and landlord roles), ownerships, property activity, CRM connections and data imports.
 
-- Base URL: `{APP_URL}/api/v1` (for Docker, `http://localhost:8080/api/v1`).
+- Base URL: `{APP_URL}/api/v1` (by default `http://127.0.0.1:8000/api/v1`).
 - Requests and responses are JSON. Send `Accept: application/json` on every request.
 - Records are identified by their internal **ULID** (`"id": "01MA5FGZPE0CQEYEGVDQKTH5MD"`), never by a CRM
   identifier or database key. CRM identifiers are returned as `external_reference` with `source_provider`.
@@ -28,7 +28,7 @@ The API uses bearer tokens. Get one with an email address and password. With the
 `DEMO_PASSWORD` is the password the seeder printed (also in `storage/app/private/demo-credentials.txt`):
 
 ```bash
-curl -X POST http://localhost:8080/api/v1/auth/token \
+curl -X POST http://127.0.0.1:8000/api/v1/auth/token \
   -H 'Accept: application/json' \
   -d email=manager@northfield.test --data-urlencode "password=$DEMO_PASSWORD" -d device_name=my-script
 ```
@@ -40,7 +40,7 @@ curl -X POST http://localhost:8080/api/v1/auth/token \
 Send it on every other request:
 
 ```bash
-curl http://localhost:8080/api/v1/properties -H 'Accept: application/json' -H 'Authorization: Bearer 3|f1C9...'
+curl http://127.0.0.1:8000/api/v1/properties -H 'Accept: application/json' -H 'Authorization: Bearer 3|f1C9...'
 ```
 
 Users can also create and revoke tokens in the web interface, under **User settings → API tokens**.
@@ -62,7 +62,7 @@ clients never filter by company themselves:
   Company users cannot use the header to switch companies.
 
 ```bash
-curl http://localhost:8080/api/v1/properties \
+curl http://127.0.0.1:8000/api/v1/properties \
   -H 'Accept: application/json' -H "Authorization: Bearer $TOKEN" \
   -H 'X-Company-Id: 01MA5DNAHA4W78J01B026R6WCH'
 ```
@@ -178,7 +178,7 @@ listings over time.
 | `source_provider`, `external_reference` | Optional CRM identity. An `external_reference` needs a `source_provider` and must be unique within the company for that provider. |
 
 ```bash
-curl -X POST http://localhost:8080/api/v1/properties \
+curl -X POST http://127.0.0.1:8000/api/v1/properties \
   -H 'Accept: application/json' -H 'Content-Type: application/json' -H "Authorization: Bearer $TOKEN" \
   -d '{
     "address": { "flat_number": "2", "building_name": "Mill House", "street": "Canal Street",
@@ -280,7 +280,7 @@ An ownership links an owner to a property and holds the roles.
 can be linked to a property only once; to give them both roles, set both flags.
 
 ```bash
-curl -X POST http://localhost:8080/api/v1/ownerships \
+curl -X POST http://127.0.0.1:8000/api/v1/ownerships \
   -H 'Accept: application/json' -H 'Content-Type: application/json' -H "Authorization: Bearer $TOKEN" \
   -d '{ "property_id": "01MA5FGZPE0CQEYEGVDQKTH5MD", "owner_id": "01MA5FGZPFJB9T7PKR85ARS808",
         "is_vendor": true, "is_landlord": true }'
@@ -342,7 +342,7 @@ status; poll `GET /imports/{id}` until `status` is `completed`, `completed_with_
 | `GET` | `/imports/{id}/rows` | Per-record results. `outcome` filter: `created`, `updated`, `rejected`. Rejected rows include `errors` and the source `payload`. |
 
 ```bash
-curl -X POST http://localhost:8080/api/v1/imports \
+curl -X POST http://127.0.0.1:8000/api/v1/imports \
   -H 'Accept: application/json' -H "Authorization: Bearer $TOKEN" \
   -F provider=propertyflow -F file=@database/sample-data/propertyflow/listings.csv
 ```

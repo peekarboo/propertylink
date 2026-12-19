@@ -9,9 +9,11 @@ It ships with three fictional CRM providers (**EstateConnect**, **PropertyFlow**
 Each has its own data structure, identifier format, address format and status conventions, and a
 simulated API built into the application. All data is synthetic.
 
+It needs only **Node.js 22.5 or newer**: no Docker, PHP, database server or internet connection at
+runtime. Data is stored in a SQLite file through Node's built-in `node:sqlite` module.
+
 - [Features](#features)
-- [Quick start with Docker](#quick-start-with-docker)
-- [Running without Docker](#running-without-docker)
+- [Getting started](#getting-started)
 - [Demo accounts](#demo-accounts)
 - [Configuration](#configuration)
 - [Sample data](#sample-data)
@@ -47,78 +49,30 @@ simulated API built into the application. All data is synthetic.
   pagination, search, filters and sorting.
 - **JSON API** with token authentication, validation and company isolation (see [docs/API.md](docs/API.md)).
 
-## Quick start with Docker
-
-Requires Docker with Compose v2.
+## Getting started
 
 ```bash
-git clone <repository-url> propertylink && cd propertylink
-cp .env.example .env
-docker compose run --rm --no-deps --entrypoint php app artisan key:generate --show
+npm install          # from the npm registry or your configured mirror
+npm run setup        # creates .env with a generated APP_KEY, builds, creates the database and seeds demo data
+npm start            # http://127.0.0.1:8000
 ```
 
-Copy the printed key into `APP_KEY=` in `.env`. Also set `DB_PASSWORD` to a password of your choice for
-the local MySQL container (Compose refuses to start without one). Then start the stack:
+`npm run setup` is safe to run again: it keeps an existing `.env` and only seeds an empty database.
+After `npm install`, nothing needs network access. The CRM simulators are served by the app itself.
 
-```bash
-docker compose up -d --build
-```
+Other commands:
 
-The first start builds the images, migrates the MySQL database and loads the demo data, which takes
-a minute or two. Follow it with `docker compose logs -f app`. When `ready to handle connections`
-appears, open **http://localhost:8080** and sign in with one of the [demo accounts](#demo-accounts). The
-seeder prints the demo password in that log.
-
-| Service | Purpose |
+| Command | Purpose |
 | --- | --- |
-| `web` | nginx serving the built front end and forwarding PHP to `app`. Published on `APP_PORT` (default 8080). |
-| `app` | PHP-FPM. Migrates the database and seeds it on the first start. |
-| `queue` | Queue worker that runs imports. |
-| `mysql` | MySQL 8.4. It also creates a `propertylink_testing` database for the test suite. |
-| `redis` | Cache, sessions and the queue. |
+| `npm run dev` | Development: the server restarts on changes and Vite hot-reloads the pages. |
+| `npm run build` | Build the front end (`public/build`) and the server (`dist/server`). |
+| `npm run db:fresh` | Delete all data and seed a new demo data set. |
+| `npm run db:migrate` · `npm run db:seed` | Create missing tables · seed an empty database. |
+| `npm test` | Run the test suite. |
+| `npm run typecheck` · `npm run lint` · `npm run format:check` | Static checks. |
 
-Useful commands:
-
-```bash
-docker compose exec app php artisan migrate:fresh --seed   # reset the demo data
-docker compose exec mysql mysql -upropertylink -ppropertylink propertylink   # SQL shell
-docker compose logs -f queue                                # watch imports being processed
-docker compose down        # stop (add -v to delete the database too)
-```
-
-## Running without Docker
-
-Requirements: PHP 8.4+ with the `pdo_mysql` (or `pdo_sqlite`), `intl`, `bcmath` and `zip` extensions
-(plus `redis` if you use Redis), Composer 2, Node.js 20+, and MySQL 8 (or SQLite).
-
-```bash
-composer install
-npm install
-cp .env.example .env
-php artisan key:generate
-```
-
-Then choose a database in `.env`:
-
-- **MySQL:** create a database and user matching the `DB_*` settings.
-- **SQLite (no server needed):** set `DB_CONNECTION=sqlite`, delete the other `DB_` lines, and run
-  `touch database/database.sqlite`.
-
-Without Redis, also set `CACHE_STORE=database`, `SESSION_DRIVER=database` and `QUEUE_CONNECTION=database`.
-Set `APP_URL=http://127.0.0.1:8000`, then:
-
-```bash
-php artisan migrate --seed
-composer dev
-```
-
-`composer dev` runs the web server, a queue worker, the log viewer and Vite together. Open
-http://127.0.0.1:8000. To build the front end once instead, run `npm run build`.
-
-> The simulated CRM APIs are served by the application itself, at `APP_URL/simulated-crm`. The web server
-> therefore needs more than one worker, so that a request can call the application's own API.
-> `composer dev` runs `php artisan serve --no-reload`, which uses `PHP_CLI_SERVER_WORKERS` (4 in
-> `.env.example`); the Docker setup uses PHP-FPM.
+To listen on another address or port, set `HOST` and `PORT` in `.env` (and `APP_URL` if the app is
+reached through another URL).
 
 ## Demo accounts
 
@@ -129,8 +83,7 @@ connections, which work only against the built-in simulators. It prints the pass
 everything to `storage/app/private/demo-credentials.txt`:
 
 ```bash
-cat storage/app/private/demo-credentials.txt                            # composer dev
-docker compose exec app cat storage/app/private/demo-credentials.txt    # Docker
+cat storage/app/private/demo-credentials.txt
 ```
 
 The accounts exist only in your local demo database.
@@ -145,32 +98,38 @@ The accounts exist only in your local demo database.
 | `manager@ashdown.test` | Company administrator | Ashdown Homes | none: an empty company |
 
 Public registration is turned off: users are added by a company administrator (**My company → Members**)
-or a platform administrator.
+or a platform administrator. There is no mail server; a password reset link is written to the server log.
 
 ## Configuration
 
-Settings specific to PropertyLink, besides the standard Laravel ones in `.env.example`:
+All settings are in `.env` (see `.env.example`):
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| `CRM_SIMULATOR_URL` | `${APP_URL}/simulated-crm` | Base URL of the simulated CRM APIs. Docker sets `http://web/simulated-crm`. |
+| `APP_KEY` | generated by setup | Encrypts stored CRM credentials. Keep it secret and keep it stable. |
+| `HOST` · `PORT` | `127.0.0.1` · `8000` | Where the server listens. |
+| `APP_URL` | `http://HOST:PORT` | The URL the app is reached at. |
+| `DB_DATABASE` | `storage/database.sqlite` | SQLite database file. |
+| `STORAGE_PATH` | `storage/app` | Uploaded import files and the generated demo credentials. |
+| `SESSION_LIFETIME` | `120` | Minutes before an idle session expires. |
+| `QUEUE_CONNECTION` | `background` | `background` runs imports on the in-process worker; `sync` runs them inside the request. |
+| `CRM_SIMULATOR_URL` | `${APP_URL}/simulated-crm` | Base URL of the simulated CRM APIs. |
 | `CRM_SIMULATOR_ENABLED` | `true` | Serve the simulated CRM APIs. |
 | `CRM_SIMULATOR_RECORDS` | `120` | Properties each simulated CRM account returns. |
 | `CRM_HTTP_TIMEOUT` | `20` | Seconds to wait for a CRM API response. |
 | `CRM_MAX_API_PAGES` | `200` | Upper limit on pages fetched in one API import. |
-| `IMPORT_UPLOAD_MAX_KB` | `10240` | Largest accepted upload. |
+| `CRM_UPLOAD_MAX_KB` | `10240` | Largest accepted upload. |
 | `SEED_PROPERTIES_PER_COMPANY` | `1500` | Size of each seeded company's portfolio. |
-| `SEED_ON_FIRST_RUN` | `true` | Docker only: seed when the database has no companies. |
 | `SEED_DEMO_PASSWORD` | empty | Password for the seeded demo accounts. Empty: the seeder generates one. |
 
-Every CRM setting lives in `config/crm.php`. A connection's own *API base URL* overrides the simulator URL,
-so a connection can point at any server that speaks the provider's API.
+A connection's own *API base URL* overrides the simulator URL, so a connection can point at any server
+that speaks the provider's API.
 
 ## Sample data
 
 ### Seeded demo data
 
-`php artisan db:seed` (run automatically by Docker on the first start) creates:
+`npm run setup` (or `npm run db:seed` on an empty database) creates:
 
 - four companies: one per provider plus an empty one, with users as listed above;
 - **1,500 properties per provider company** (4,500 in total), generated deterministically and written
@@ -200,7 +159,7 @@ on the **New import** page, where they can also be downloaded:
 rebuilt deterministically with:
 
 ```bash
-php artisan sample-data:generate
+npm run samples
 ```
 
 **All data is synthetic.** People's names are random combinations. Phone numbers come from Ofcom's
@@ -217,7 +176,7 @@ properties is coincidental.
 - *Import from the CRM API:* fetches every page of properties from the company's **active** connection.
   Every seeded company except Ashdown Homes has a working connection to the simulator.
 
-Imports run on the queue. The results page refreshes until processing finishes and then shows:
+Imports run on a background worker inside the server process. The results page refreshes until processing finishes and then shows:
 
 - the counts of created, updated, unchanged and rejected records, and of related records (addresses
   created or matched, owners created or updated, ownership links created or removed);
@@ -261,13 +220,13 @@ CRMs do.
 The status mappings for each provider are shown on the **CRM connections** page and returned by
 `GET /api/v1/crm-providers`. A CRM's original status value is kept on the property as `external_status`.
 
-**Adding a provider** takes three classes in `app/Crm/Providers/<Name>/`:
-- an adapter (`CrmAdapter`: parse files and API pages, map records and statuses, test connections);
-- a sample formatter (`CrmSampleFormatter`: write synthetic records in that format);
+**Adding a provider** takes one module in `server/src/crm/providers/<name>.ts` with three classes:
+- an adapter (`CrmAdapter`: read files and API pages, map records and statuses, test connections);
+- a formatter (`CrmFormatter`: write synthetic records in that format);
 - a simulator (`CrmSimulator`: serve its API).
 
-Then register them in `CrmRegistry` and add a `CrmProvider` case. The rest of the application only works
-with the common record structure.
+Then register them in `server/src/crm/registry.ts` and add the provider to `CRM_PROVIDERS` in
+`server/src/domain/enums.ts`. The rest of the application only works with the common record structure.
 
 ## API
 
@@ -276,10 +235,10 @@ settings → API tokens** or request like this, with `DEMO_PASSWORD` set to the
 [demo account password](#demo-accounts):
 
 ```bash
-TOKEN=$(curl -s -X POST http://localhost:8080/api/v1/auth/token \
+TOKEN=$(curl -s -X POST http://127.0.0.1:8000/api/v1/auth/token \
   -d email=manager@northfield.test --data-urlencode "password=$DEMO_PASSWORD" -d device_name=cli | jq -r .token)
 
-curl -s "http://localhost:8080/api/v1/properties?status=for_sale&min_bedrooms=3&sort=asking_price&direction=desc" \
+curl -s "http://127.0.0.1:8000/api/v1/properties?status=for_sale&min_bedrooms=3&sort=asking_price&direction=desc" \
   -H 'Accept: application/json' -H "Authorization: Bearer $TOKEN" | jq '.data[0]'
 ```
 
@@ -288,71 +247,59 @@ endpoint, filter, field and error format, is in **[docs/API.md](docs/API.md)**.
 
 ## Tests
 
-The Pest test suite covers:
+The Vitest and Supertest suite covers:
 
-- authentication and API tokens;
+- authentication, password reset and API tokens;
 - company isolation in the UI and the API;
 - permissions;
 - property, address and owner management;
 - ownership roles;
 - CRM connections: one active per company, encrypted and masked credentials, connection tests against each simulator;
-- CSV, JSON and API imports for every provider;
+- CSV, JSON and API imports for every provider (the API imports make real HTTP calls to the built-in simulators);
 - validation of imports and API requests;
 - activity recording;
 - uniqueness of external references per company and provider.
 
 ```bash
-composer test            # or: php artisan test
-./vendor/bin/pest --filter=Import
+npm test
+npx vitest run tests/feature/imports.test.ts
 ```
 
-By default the tests run on an in-memory SQLite database (see `phpunit.xml`), so no setup is needed. To run
-them against MySQL in Docker:
-
-```bash
-docker run --rm --network propertylink_default --entrypoint sh \
-  -e APP_KEY="$(grep '^APP_KEY=' .env | cut -d= -f2-)" \
-  -e DB_CONNECTION=mysql -e DB_HOST=mysql -e DB_DATABASE=propertylink_testing \
-  -e DB_USERNAME=propertylink -e DB_PASSWORD="$(grep '^DB_PASSWORD=' .env | cut -d= -f2-)" \
-  propertylink-app -c 'touch .env && composer install -q && php vendor/bin/pest'
-```
-
-This uses a separate container and the separate `propertylink_testing` database, so the demo data is
-left alone.
-
-Front-end checks: `npm run lint`, `npm run format:check` and `npx vue-tsc --noEmit`. PHP style:
-`./vendor/bin/pint --test`.
+Each test file uses its own in-memory database, so no setup is needed and the demo data is left alone.
 
 ## Architecture
 
-Laravel 12 (PHP 8.4+), Inertia.js 2 with Vue 3 and TypeScript, Tailwind CSS, MySQL, Redis, Pest, and
-Sanctum for API tokens.
+Node.js 22 and TypeScript with Express, SQLite (`node:sqlite`), Inertia.js 2 with Vue 3 and Tailwind CSS
+for the interface, and Vitest for tests.
 
 ```
-app/
-├── Crm/                      Provider integration layer, separate from the core
-│   ├── Contracts/            CrmAdapter, CrmSampleFormatter, CrmSimulator
-│   ├── Data/                 Provider-neutral records (PropertyRecord, AddressRecord, OwnerRecord, …)
-│   ├── Providers/            EstateConnect/, PropertyFlow/, RealtyBase/ (adapter, formatter, simulator)
-│   ├── Synthetic/            Deterministic synthetic portfolio and sample file generators
-│   └── CrmRegistry.php       Provider → adapter, formatter and simulator
-├── Services/Imports/         ImportStarter, ImportProcessor, RecordValidator, RecordWriter
-├── Services/Activity/        ActivityRecorder and the current activity source
-├── Support/Tenancy/          TenantContext and CompanyScope (global scope on tenant models)
-├── Http/Controllers/         Web (Inertia) controllers, Api/V1 controllers, the CRM simulator
-├── Http/Middleware/          ResolveTenant (which company a request works in), EnsureCompanySelected
-├── Models/                   Company, CrmConnection, Address, Property, Owner, Ownership, PropertyActivity, DataImport…
-└── Queries/                  Shared list queries (search, filters, whitelisted sorting) for the UI and the API
+server/src/
+├── config.ts                 Settings from .env
+├── db/                       SQLite wrapper (parameterised queries, transactions) and the schema
+├── domain/                   Vocabularies (statuses, types, roles…), postcodes, values, ids, crypto
+├── crm/                      Provider integration layer, separate from the core
+│   ├── types.ts              CrmAdapter, CrmFormatter, CrmSimulator and the provider-neutral records
+│   ├── providers/            estateconnect.ts, propertyflow.ts, realtybase.ts (adapter, formatter, simulator)
+│   ├── synthetic/            Deterministic synthetic portfolio and sample file generators
+│   ├── simulator.ts          Serves the simulated provider APIs
+│   └── registry.ts           Provider → adapter, formatter and simulator
+├── services/                 Records, addresses, activity, dashboard statistics, jobs
+│   └── imports/              starter, processor, validator, writer
+├── http/                     Express app, sessions and CSRF, tenancy and permissions, Inertia adapter,
+│                             validation, list queries, serializers, web routes (web.ts) and API v1 (api.ts)
+├── seed/                     Demo data seeder
+├── cli.ts                    migrate / seed / fresh / samples
+└── index.ts                  Server entry point and background worker
 resources/js/pages/           Vue pages; shared components in resources/js/components/app
 database/sample-data/         Generated sample files in each provider's format
 docs/API.md                   API reference
 ```
 
-**Tenant isolation.** Every tenant-owned model uses a global `CompanyScope`. The `ResolveTenant`
-middleware sets the company for each request, before route model binding. When isolation is enforced
-and no company is set, scoped queries match nothing rather than everything. Validation rules that look
-up related records (`exists` and `unique`) are scoped to the company as well. Records are addressed by
-ULID, so their IDs reveal nothing about other tenants.
+**Tenant isolation.** Every query on tenant-owned data is filtered by the company the request works in,
+which the server resolves from the user (or, for platform administrators, from the company switcher or
+the `X-Company-Id` header). Records in URLs are looked up by public ID *and* company, so another
+company's record is a 404. Lookups made during validation (related records, uniqueness) are scoped the
+same way. Records are addressed by ULID, so their IDs reveal nothing about other tenants.
 
 **Identifiers.** Every record has an internal ULID that is independent of any CRM. CRM identity is
 stored as `source_provider` plus `external_reference`, unique per company in the database.
@@ -360,11 +307,15 @@ stored as `source_provider` plus `external_reference`, unique per company in the
 **One active connection** is enforced in the database: a nullable `active_slot` column is part of a
 unique key with `company_id`.
 
+**Security.** Passwords are hashed with scrypt, CRM credentials are encrypted with AES-256-GCM, sessions
+use HTTP-only cookies with CSRF protection, API tokens are stored hashed, and login, token and import
+requests are rate limited.
+
 ## Scope and limitations
 
 These are intentionally out of scope for this version:
 
-- asynchronous high-volume ingestion (imports run on the queue, but each import is one job);
+- high-volume ingestion: imports run one at a time on a single in-process worker;
 - matching records across providers. Overlapping addresses share an address record, but each
   provider's listings and owners stay separate;
 - fuzzy address matching, configurable field mapping, data migration between CRMs, and webhooks.

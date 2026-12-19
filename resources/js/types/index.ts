@@ -30,13 +30,6 @@ export interface SharedData {
     currentCompany: CurrentCompany | null;
     switchableCompanies: { id: string; name: string }[];
     flash: { success: string | null; error: string | null };
-    ziggy: {
-        location: string;
-        url: string;
-        port: null | number;
-        defaults: Record<string, unknown>;
-        routes: Record<string, string>;
-    };
     [key: string]: unknown;
 }
 

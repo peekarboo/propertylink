@@ -4,8 +4,11 @@ import { createInertiaApp } from '@inertiajs/vue3';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import type { DefineComponent } from 'vue';
 import { createApp, h } from 'vue';
-import { ZiggyVue } from '../../vendor/tightenco/ziggy';
+import { route, ZiggyVue } from 'ziggy-js';
 import { initializeTheme } from './composables/useAppearance';
+
+// Route helpers read the route table the server embeds in the page (window.Ziggy).
+(globalThis as unknown as { route: typeof route }).route = route;
 
 const appName = import.meta.env.VITE_APP_NAME || 'PropertyLink';
 

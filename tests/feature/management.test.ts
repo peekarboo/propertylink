@@ -140,6 +140,9 @@ describe('properties', () => {
         const { page } = await browser.visit('/dashboard');
         expect(page.component).toBe('Dashboard');
         expect(page.props.stats.totals.properties).toBe(3);
+        makeLettingProperty(company, { rental_price: 1000 });
+        makeLettingProperty(company, { rental_price: 1500 });
+        expect((await browser.visit('/dashboard')).page.props.stats.averages.monthly_rent).toBe(1250);
         expect(page.props.stats.listings_by_month).toHaveLength(12);
         expect(page.props.recentActivity.length).toBeGreaterThan(0);
     });

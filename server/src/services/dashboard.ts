@@ -62,7 +62,7 @@ export function dashboardSummary(companyId: number) {
             ),
             monthly_rent: Math.trunc(
                 Number(
-                    db().value("SELECT AVG(rental_price) FROM properties WHERE company_id = ? AND status = 'to_let' AND rent_frequency = 'monthly'", [
+                    db().value("SELECT AVG(rental_price) FROM properties WHERE company_id = ? AND status = 'to_let' AND rent_frequency = 'pcm'", [
                         companyId,
                     ]) ?? 0,
                 ),

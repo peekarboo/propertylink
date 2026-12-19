@@ -21,10 +21,10 @@
         "db:fresh": "node --experimental-sqlite --disable-warning=ExperimentalWarning dist/server/cli.js fresh",
         "samples": "tsx --experimental-sqlite --disable-warning=ExperimentalWarning server/src/cli.ts samples",
         "test": "vitest run",
-        "typecheck": "tsc -p server/tsconfig.json --noEmit && vue-tsc --noEmit",
+        "typecheck": "tsc -p server/tsconfig.json --noEmit && tsc -p tests/tsconfig.json && vue-tsc --noEmit",
         "lint": "eslint . --fix",
-        "format": "prettier --write resources/ server/ scripts/",
-        "format:check": "prettier --check resources/ server/ scripts/"
+        "format": "prettier --write resources/ server/ scripts/ tests/",
+        "format:check": "prettier --check resources/ server/ scripts/ tests/"
     },
     "dependencies": {
         "express": "^5.1.0",

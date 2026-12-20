@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, test } from 'vitest';
+import { fictionalPhone } from '../../server/src/crm/synthetic/portfolio.js';
 import { db, type Row } from '../../server/src/db/database.js';
 import { count, fresh, makeCompany, makeLettingProperty, makeOwner, makeOwnership, makeProperty, makeUser } from '../support/factories.js';
 import { Browser } from '../support/http.js';
@@ -187,9 +188,9 @@ describe('owners and roles', () => {
 
     test('owners are updated', async () => {
         const owner = makeOwner(company);
-        await browser.patch(`/owners/${owner.public_id}`, { phone: '01632 960123' });
+        await browser.patch(`/owners/${owner.public_id}`, { phone: fictionalPhone(123) });
         expect(await browser.errors()).toEqual({});
-        expect(fresh('owners', owner).phone).toBe('01632 960123');
+        expect(fresh('owners', owner).phone).toBe(fictionalPhone(123));
     });
 
     test('vendor and landlord roles belong to each property relationship', async () => {

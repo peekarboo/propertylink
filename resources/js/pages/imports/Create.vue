@@ -156,7 +156,7 @@ const grouped = computed(() => {
                     </ul>
                 </div>
             </div>
-            <p v-else class="px-5 py-4 text-sm text-muted-foreground">No sample files found. Run <code>php artisan sample-data:generate</code>.</p>
+            <p v-else class="px-5 py-4 text-sm text-muted-foreground">No sample files found. Run <code>npm run samples</code>.</p>
         </Panel>
     </AppLayout>
 </template>

@@ -5,6 +5,7 @@
 /storage/*
 !/storage/.gitkeep
 /coverage
+/database/sample-data
 .env
 .env.*
 !.env.example

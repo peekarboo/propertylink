@@ -75,6 +75,10 @@ function addMonths(date: Date, months: number): Date {
     return result;
 }
 
+/** Numbers in the ranges Ofcom reserves for drama, which are never allocated to anyone. */
+export const fictionalPhone = (n: number) => `01632 960${String(n % 1000).padStart(3, '0')}`;
+export const fictionalMobile = (n: number) => `07700 900${String(n % 1000).padStart(3, '0')}`;
+
 /**
  * Deterministically generates entirely synthetic property portfolios.
  *
@@ -351,8 +355,8 @@ export class PortfolioGenerator {
             firstName: first,
             lastName: last,
             email: this.random.chance(85) ? `${slug}${this.random.int(1, 999)}@${this.random.pick(EMAIL_DOMAINS)}` : null,
-            phone: this.random.chance(50) ? `01632 960${String(this.random.int(0, 999)).padStart(3, '0')}` : null,
-            mobile: this.random.chance(80) ? `07700 900${String(this.random.int(0, 999)).padStart(3, '0')}` : null,
+            phone: this.random.chance(50) ? fictionalPhone(this.random.int(0, 999)) : null,
+            mobile: this.random.chance(80) ? fictionalMobile(this.random.int(0, 999)) : null,
         });
     }
 
@@ -363,7 +367,7 @@ export class PortfolioGenerator {
             ownerType: 'organisation',
             organisationName: name,
             email: `lettings@${surname.toLowerCase().replace(/[^a-z]/g, '')}-${this.random.int(1, 99)}.${this.random.pick(EMAIL_DOMAINS)}`,
-            phone: `01632 960${String(this.random.int(0, 999)).padStart(3, '0')}`,
+            phone: fictionalPhone(this.random.int(0, 999)),
         });
     }
 }

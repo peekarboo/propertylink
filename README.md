@@ -53,7 +53,7 @@ runtime. Data is stored in a SQLite file through Node's built-in `node:sqlite` m
 
 ```bash
 npm install          # from the npm registry or your configured mirror
-npm run setup        # creates .env with a generated APP_KEY, builds, creates the database and seeds demo data
+npm run setup        # creates .env with a generated APP_KEY, builds, generates sample files, seeds the database
 npm start            # http://127.0.0.1:8000
 ```
 
@@ -144,8 +144,8 @@ that speaks the provider's API.
 
 ### Downloadable sample files
 
-`database/sample-data/` holds files in each provider's native format. They are listed, with descriptions,
-on the **New import** page, where they can also be downloaded:
+`npm run setup` generates files in each provider's native format in `database/sample-data/`. They are not
+stored in the repository. They are listed, with descriptions, on the **New import** page, where they can also be downloaded:
 
 | File | Contents |
 | --- | --- |
@@ -155,8 +155,8 @@ on the **New import** page, where they can also be downloaded:
 | `*/…-update.json` | A follow-up export: 25 records with price or status changes and 10 new ones. Import it after the main file to see updates and activity. |
 | `overlap/{provider}.json` | The same 40 physical properties in all three formats, each with its own identifiers. Importing all three into one company links each provider's listing to one shared address. |
 
-`manifest.json` lists every file with its record counts. The files are generated from code and can be
-rebuilt deterministically with:
+`manifest.json` lists every file with its record counts. The files are generated
+deterministically from code; rebuild them with:
 
 ```bash
 npm run samples

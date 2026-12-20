@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * One-command setup: creates .env with a fresh APP_KEY, builds the app, creates the
- * SQLite database and seeds the synthetic demo data. Safe to run again: existing
+ * One-command setup: creates .env with a fresh APP_KEY, builds the app, generates
+ * the sample import files, creates the SQLite database and seeds the synthetic demo data. Safe to run again: existing
  * settings and data are kept (use `npm run db:fresh` to rebuild the data).
  *
  * Needs only Node.js 22.5+ and the npm packages (`npm install` first).
@@ -44,7 +44,10 @@ if (!existsSync('node_modules')) run('npm', ['install']);
 // 3. Build the front end and the server.
 run('npm', ['run', 'build']);
 
-// 4. Database: create tables, then seed demo data if the database is empty.
+// 4. Synthetic sample import files (generated, not stored in the repository).
+run('npm', ['run', '-s', 'samples']);
+
+// 5. Database: create tables, then seed demo data if the database is empty.
 const node = [process.execPath, '--experimental-sqlite', '--disable-warning=ExperimentalWarning'];
 run(node[0], [...node.slice(1), 'dist/server/cli.js', 'migrate']);
 const check = spawnSync(node[0], [...node.slice(1), 'dist/server/cli.js', 'seed'], { stdio: 'inherit' });

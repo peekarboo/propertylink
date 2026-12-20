@@ -1,3 +1,4 @@
+import { fictionalMobile } from '../../server/src/crm/synthetic/portfolio.js';
 import { db, now, toDbDate, type Row } from '../../server/src/db/database.js';
 import { hashPassword } from '../../server/src/domain/crypto.js';
 import type { UserRole } from '../../server/src/domain/enums.js';
@@ -95,7 +96,7 @@ export function makeOwner(company: Row, values: Record<string, unknown> = {}): R
         first_name: 'Alex',
         last_name: `Owner${n}`,
         email: `owner${n}@example.com`,
-        mobile: `07700 900${String(n % 1000).padStart(3, '0')}`,
+        mobile: fictionalMobile(n),
         ...(values as Record<string, string | null>),
     });
 }

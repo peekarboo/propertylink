@@ -1,16 +1,21 @@
 import { existsSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import { config } from './config.js';
-import { buildSampleDatasets } from './crm/synthetic/samples.js';
+import { buildSampleDatasets, sampleCatalogue } from './crm/synthetic/samples.js';
 import { db } from './db/database.js';
 import { seed } from './seed/seeder.js';
+
+/** The sample files are generated, not stored in the repository; the seeder imports some of them. */
+function ensureSamples(): void {
+    if (!sampleCatalogue().length) buildSampleDatasets();
+}
 
 /**
  * Maintenance commands:
  *   migrate   create any missing tables
  *   seed      add the synthetic demo data (refuses if users already exist)
  *   fresh     drop everything, migrate and seed
- *   samples   regenerate the sample import files in database/sample-data
+ *   samples   generate the sample import files in database/sample-data
  */
 async function main(command: string | undefined): Promise<void> {
     switch (command) {
@@ -24,6 +29,7 @@ async function main(command: string | undefined): Promise<void> {
                 process.exitCode = 1;
                 return;
             }
+            ensureSamples();
             await seed();
             return;
         case 'fresh': {
@@ -31,6 +37,7 @@ async function main(command: string | undefined): Promise<void> {
             db().migrate();
             const imports = path.join(config.storage, 'imports');
             if (existsSync(imports)) rmSync(imports, { recursive: true, force: true });
+            ensureSamples();
             console.log('Database rebuilt. Seeding synthetic demo data...');
             await seed();
             return;

@@ -3,7 +3,7 @@ import { copyFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { config, ROOT } from '../config.js';
 import { formatterFor } from '../crm/registry.js';
-import { PortfolioGenerator } from '../crm/synthetic/portfolio.js';
+import { fictionalPhone, PortfolioGenerator } from '../crm/synthetic/portfolio.js';
 import { sampleCatalogue, samplePath } from '../crm/synthetic/samples.js';
 import { db, now, type Row } from '../db/database.js';
 import { hashPassword } from '../domain/crypto.js';
@@ -40,7 +40,7 @@ const COMPANIES: CompanyDefinition[] = [
         slug: 'northfield-estates',
         contact_name: 'Operations Team',
         email: 'hello@northfield.example.com',
-        phone: '01632 960101',
+        phone: fictionalPhone(101),
         town: 'Leeds',
         postcode: 'LS1 4AB',
         provider: 'estateconnect',
@@ -55,7 +55,7 @@ const COMPANIES: CompanyDefinition[] = [
         slug: 'harbour-vale-lettings',
         contact_name: 'Lettings Desk',
         email: 'lettings@harbourvale.example.org',
-        phone: '01632 960202',
+        phone: fictionalPhone(202),
         town: 'Bristol',
         postcode: 'BS1 5TR',
         provider: 'propertyflow',
@@ -67,7 +67,7 @@ const COMPANIES: CompanyDefinition[] = [
         slug: 'kingsgate-property-group',
         contact_name: 'Head Office',
         email: 'info@kingsgate.example.net',
-        phone: '01632 960303',
+        phone: fictionalPhone(303),
         town: 'York',
         postcode: 'YO1 7HH',
         provider: 'realtybase',
